@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>আয়-ব্যয় হিসাব</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --background: #f0f2f5;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: #333;
+            padding: 15px;
+            font-size: 14px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            animation: slideUp 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title i {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .income {
+            color: #28a745;
+        }
+
+        .expense {
+            color: #dc3545;
+        }
+
+        .balance {
+            color: var(--primary);
+        }
+
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .month-year-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background-color: white;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .transactions {
+            margin-bottom: 20px;
+        }
+
+        .transaction-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            animation: slideUp 0.9s ease;
+            overflow-x: auto;
+        }
+
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            min-width: 600px;
+        }
+
+        .transaction-table th, .transaction-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .transaction-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .transaction-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .income-badge {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .expense-badge {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .payer-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background-color: #e9ecef;
+            color: #495057;
+            margin: 2px;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            animation: slideUp 1.1s ease;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cumulative-line {
+            border-top: 2px dashed var(--primary);
+            margin: 15px 0;
+            opacity: 0.7;
+        }
+
+        .cumulative-card {
+            border-left: 4px solid var(--primary);
+        }
+
+        .cumulative-amount {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+                font-size: 16px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .dashboard {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .amount {
+                font-size: 1.8rem;
+            }
+            
+            .charts {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .transaction-table {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>আয়-ব্যয় হিসাব</h1>
+            <p class="subtitle">আপনার আর্থিক লেনদেন ট্র্যাক করুন এবং সঠিকভাবে পরিকল্পনা করুন</p>
+        </header>
+        
+        <div class="calendar-controls">
+            <div class="month-year-selector">
+                <select id="month-select">
+                    <option value="0">জানুয়ারি</option>
+                    <option value="1">ফেব্রুয়ারি</option>
+                    <option value="2">মার্চ</option>
+                    <option value="3">এপ্রিল</option>
+                    <option value="4">মে</option>
+                    <option value="5">জুন</option>
+                    <option value="6">জুলাই</option>
+                    <option value="7">আগস্ট</option>
+                    <option value="8">সেপ্টেম্বর</option>
+                    <option value="9">অক্টোবর</option>
+                    <option value="10">নভেম্বর</option>
+                    <option value="11">ডিসেম্বর</option>
+                </select>
+                <select id="year-select">
+                    <!-- JavaScript দিয়ে বছরগুলো যোগ করা হবে -->
+                </select>
+            </div>
+            <button id="apply-filter" class="btn btn-primary">ফিল্টার প্রয়োগ করুন</button>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-money-bill-wave"></i> মোট আয়</h2>
+                <p class="amount income" id="total-income">০ ৳</p>
+                <p id="income-change">ডেটা লোড হচ্ছে...</p>
+                <!-- Cumulative আয় -->
+                <div class="cumulative-line"></div>
+                <div class="cumulative-card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> ক্রমবর্ধমান আয়</h2>
+                    <p class="cumulative-amount" id="cumulative-income">০ ৳</p>
+                </div>
+            </div>
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-shopping-cart"></i> মোট ব্যয়</h2>
+                <p class="amount expense" id="total-expense">০ ৳</p>
+                <p id="expense-change">ডেটা লোড হচ্ছে...</p>
+                <!-- Cumulative ব্যয় -->
+                <div class="cumulative-line"></div>
+                <div class="cumulative-card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> ক্রমবর্ধমান ব্যয়</h2>
+                    <p class="cumulative-amount" id="cumulative-expense">০ ৳</p>
+                </div>
+            </div>
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-wallet"></i> বর্তমান ক্যাশ</h2>
+                <p class="amount balance" id="current-balance">০ ৳</p>
+                <p id="balance-status">ডেটা লোড হচ্ছে...</p>
+                <!-- Cumulative ব্যালেন্স -->
+                <div class="cumulative-line"></div>
+                <div class="cumulative-card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> ক্রমবর্ধমান ব্যালেন্স</h2>
+                    <p class="cumulative-amount" id="cumulative-balance">০ ৳</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="transactions">
+            <div class="transaction-card">
+                <h2 class="card-title"><i class="fas fa-list"></i> লেনদেনের তালিকা</h2>
+                <div id="transactions-table">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <span>লেনদেনের তালিকা লোড হচ্ছে...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts">
+            <div class="chart-container">
+                <h2 class="card-title"><i class="fas fa-chart-bar"></i> আয়-ব্যয় বিশ্লেষণ</h2>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2 class="card-title"><i class="fas fa-chart-pie"></i> ব্যয়ের বিভাগ</h2>
+                <canvas id="expenseCategoryChart"></canvas>
+            </div>
+        </div>
+
+        <footer>
+            <p>© ২০২৩ আয়-ব্যয় হিসাব | এস বি ক্রীড়া সংস্থা</p>
+        </footer>
+    </div>
+
+    <script>
+        // Google Sheets থেকে ডেটা লোড করার ফাংশন
+        async function loadDataFromGoogleSheets() {
+            const spreadsheetId = '2PACX-1vRtzgc3hcrRPAErqkug2GRDDNZEVKgd-5TS59OBgref_FTAYyvrRDTBrf40rHmnN2D3jQtiRGoEqJcR';
+            const url = `https://docs.google.com/spreadsheets/d/e/${spreadsheetId}/pub?gid=0&single=true&output=csv`;
+            
+            try {
+                const response = await fetch(url);
+                const csvData = await response.text();
+                const financeData = parseCSV(csvData);
+                
+                // বছর ড্রপডাউন পপুলেট করুন
+                populateYearDropdown(financeData);
+                
+                // মাস এবং বছর সেট করুন বর্তমান মাস এবং বছর হিসেবে
+                const currentDate = new Date();
+                document.getElementById('month-select').value = currentDate.getMonth();
+                document.getElementById('year-select').value = currentDate.getFullYear();
+                
+                // ডেটা ফিল্টার এবং প্রসেস করুন
+                filterDataByMonthYear(financeData);
+            } catch (error) {
+                console.error('ডেটা লোড করতে সমস্যা হয়েছে:', error);
+                document.getElementById("transactions-table").innerHTML = `
+                    <div class="alert alert-danger text-center">
+                        আয়-ব্যয়ের তথ্য লোড করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।
+                    </div>
+                `;
+            }
+        }
+
+        // বছর ড্রপডাউন পপুলেট করার ফাংশন
+        function populateYearDropdown(data) {
+            const yearSelect = document.getElementById('year-select');
+            yearSelect.innerHTML = '';
+            
+            // সবগুলো লেনদেন থেকে অনন্য বছরগুলো বের করুন
+            const years = new Set();
+            
+            data.forEach(transaction => {
+                try {
+                    const date = new Date(transaction.date);
+                    years.add(date.getFullYear());
+                } catch (e) {
+                    console.error('তারিখ পার্স করতে সমস্যা:', transaction.date);
+                }
+            });
+            
+            // বর্তমান বছর যোগ করুন যদি না থাকে
+            const currentYear = new Date().getFullYear();
+            years.add(currentYear);
+            
+            // বছরগুলো সাজান (সর্বশেষ থেকে প্রাচীনতম)
+            const sortedYears = Array.from(years).sort((a, b) => b - a);
+            
+            // ড্রপডাউনে বছরগুলো যোগ করুন
+            sortedYears.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            });
+        }
+
+        // CSV ডেটা পার্স করার ফাংশন
+        function parseCSV(csv) {
+            const lines = csv.split('\n');
+            const result = [];
+            
+            // প্রথম লাইন হেডার, তাই 1 থেকে শুরু
+            for (let i = 1; i < lines.length; i++) {
+                const currentline = lines[i].split(',');
+                if (currentline.length >= 6) {
+                    const type = currentline[0].trim().toLowerCase();
+                    const payer = currentline[1].trim(); // যে পেমেন্ট করছে তার নাম
+                    const description = currentline[2].trim(); // বিবরণ
+                    const amount = parseFloat(currentline[3].trim()) || 0; // পরিমাণ
+                    const date = currentline[4].trim(); // তারিখ
+                    const category = currentline[5] ? currentline[5].trim() : "অন্যান্য"; // বিভাগ
+                    
+                    // টাইপ সঠিকভাবে নির্ধারণ করুন
+                    let transactionType = 'expense';
+                    if (type.includes('আয়') || type.includes('income') || type.includes('ayo') || type.includes('ay')) {
+                        transactionType = 'income';
+                    }
+                    
+                    result.push({
+                        type: transactionType,
+                        payer: payer,
+                        title: description,
+                        amount: amount,
+                        date: date,
+                        category: category
+                    });
+                }
+            }
+            
+            return result;
+        }
+
+        // মাস এবং বছর দ্বারা ডেটা ফিল্টার করার ফাংশন
+        function filterDataByMonthYear(data) {
+            const selectedMonth = parseInt(document.getElementById('month-select').value);
+            const selectedYear = parseInt(document.getElementById('year-select').value);
+            
+            // ক্রমবর্ধমান হিসাবের জন্য: নির্বাচিত বছরের জানুয়ারি থেকে নির্বাচিত মাস পর্যন্ত সব ডেটা
+            const filteredData = data.filter(transaction => {
+                try {
+                    const date = new Date(transaction.date);
+                    return date.getFullYear() === selectedYear && date.getMonth() <= selectedMonth;
+                } catch (e) {
+                    return false;
+                }
+            });
+            
+            // ফিল্টার করা ডেটা প্রসেস করুন
+            processFinanceData(filteredData);
+        }
+
+        // আর্থিক ডেটা প্রসেস করার ফাংশন
+        function processFinanceData(data) {
+            let totalIncome = 0, totalExpense = 0;
+            const transactionsTable = document.getElementById("transactions-table");
+            
+            if (data.length === 0) {
+                transactionsTable.innerHTML = `
+                    <div class="alert alert-info text-center">
+                        নির্বাচিত সময়ে কোনো লেনদেন পাওয়া যায়নি।
+                    </div>
+                `;
+                
+                // টোটাল আপডেট
+                document.getElementById("total-income").textContent = '০ ৳';
+                document.getElementById("total-expense").textContent = '০ ৳';
+                document.getElementById("current-balance").textContent = '০ ৳';
+                
+                // ক্রমবর্ধমান মান আপডেট
+                document.getElementById("cumulative-income").textContent = '০ ৳';
+                document.getElementById("cumulative-expense").textContent = '০ ৳';
+                document.getElementById("cumulative-balance").textContent = '০ ৳';
+                
+                // ব্যালেন্স পরিবর্তন আপডেট
+                document.getElementById('income-change').textContent = '০টি আয়';
+                document.getElementById('expense-change').textContent = '০টি ব্যয়';
+                document.getElementById('balance-status').textContent = '০টি মোট লেনদেন';
+                
+                // চার্ট আপডেট করুন
+                updateCharts([], 0, 0);
+                return;
+            }
+            
+            // টেবিল হেডার তৈরি করুন
+            let tableHTML = `
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>তারিখ</th>
+                            <th>পেমেন্টকারী</th>
+                            <th>বিবরণ</th>
+                            <th>পদবি</th>
+                            <th>পরিমাণ</th>
+                            <th>ধরন</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            // তারিখ অনুসারে সাজানো (সর্বশেষ প্রথমে)
+            const sortedData = [...data].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            // প্রতিটি লেনদেন প্রসেস করা
+            sortedData.forEach((transaction) => {
+                if(transaction.type === "income") totalIncome += transaction.amount;
+                else totalExpense += transaction.amount;
+                
+                tableHTML += `
+                    <tr>
+                        <td>${formatDate(transaction.date)}</td>
+                        <td><span class="payer-badge">${transaction.payer || 'N/A'}</span></td>
+                        <td>${transaction.title}</td>
+                        <td>${transaction.category}</td>
+                        <td class="${transaction.type === 'income' ? 'income' : 'expense'}">${transaction.amount.toLocaleString('bn-BD')} ৳</td>
+                        <td><span class="${transaction.type === 'income' ? 'income-badge' : 'expense-badge'}">${transaction.type === 'income' ? 'আয়' : 'ব্যয়'}</span></td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += '</tbody></table>';
+            transactionsTable.innerHTML = tableHTML;
+            
+            const balance = totalIncome - totalExpense;
+            
+            // টোটাল আপডেট
+            document.getElementById("total-income").textContent = totalIncome.toLocaleString('bn-BD') + ' ৳';
+            document.getElementById("total-expense").textContent = totalExpense.toLocaleString('bn-BD') + ' ৳';
+            document.getElementById("current-balance").textContent = balance.toLocaleString('bn-BD') + ' ৳';
+            
+            // ক্রমবর্ধমান মান আপডেট
+            document.getElementById("cumulative-income").textContent = totalIncome.toLocaleString('bn-BD') + ' ৳';
+            document.getElementById("cumulative-expense").textContent = totalExpense.toLocaleString('bn-BD') + ' ৳';
+            document.getElementById("cumulative-balance").textContent = balance.toLocaleString('bn-BD') + ' ৳';
+            
+            // ব্যালেন্স পরিবর্তন আপডেট
+            document.getElementById('income-change').textContent = `${data.filter(t => t.type === 'income').length}টি আয়`;
+            document.getElementById('expense-change').textContent = `${data.filter(t => t.type === 'expense').length}টি ب্যয়`;
+            document.getElementById('balance-status').textContent = `${data.length}টি মোট লেনদেন`;
+            
+            // চার্ট আপডেট করুন
+            updateCharts(data, totalIncome, totalExpense);
+        }
+
+        // তারিখ ফরম্যাট করার ফাংশন
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('bn-BD', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        // চার্ট আপডেট করার ফাংশন
+        function updateCharts(data, totalIncome, totalExpense) {
+            // ক্রমবর্ধমান ডেটা প্রস্তুত করুন
+            const cumulativeData = calculateCumulativeByMonth(data);
+            
+            // আয়-ব্যয় চার্ট
+            const incomeExpenseCtx = document.getElementById('incomeExpenseChart').getContext('2d');
+            if (window.incomeExpenseChartInstance) {
+                window.incomeExpenseChartInstance.destroy();
+            }
+            
+            // ক্রমবর্ধমান ডেটা ব্যবহার করুন
+            window.incomeExpenseChartInstance = new Chart(incomeExpenseCtx, {
+                type: 'line',
+                data: {
+                    labels: cumulativeData.labels,
+                    datasets: [
+                        {
+                            label: 'আয়',
+                            data: cumulativeData.income,
+                            backgroundColor: '#28a745',
+                            borderColor: '#28a745',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.1
+                        },
+                        {
+                            label: 'ব্যয়',
+                            data: cumulativeData.expense,
+                            backgroundColor: '#dc3545',
+                            borderColor: '#dc3545',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString('bn-BD') + ' ৳';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw.toLocaleString('bn-BD') + ' ৳';
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'ক্রমবর্ধমান আয়-ব্যয়'
+                        }
+                    }
+                }
+            });
+            
+            // ব্যয়ের বিভাগ চার্ট
+            const expenseCategoryData = prepareExpenseCategoryData(data);
+            const expenseCategoryCtx = document.getElementById('expenseCategoryChart').getContext('2d');
+            if (window.expenseCategoryChartInstance) {
+                window.expenseCategoryChartInstance.destroy();
+            }
+            
+            window.expenseCategoryChartInstance = new Chart(expenseCategoryCtx, {
+                type: 'pie',
+                data: {
+                    labels: expenseCategoryData.labels,
+                    datasets: [{
+                        data: expenseCategoryData.values,
+                        backgroundColor: [
+                            '#4361ee',
+                            '#3f37c9',
+                            '#4cc9f0',
+                            '#f8961e',
+                            '#f72585',
+                            '#4895ef',
+                            '#7209b7',
+                            '#f94144',
+                            '#43aa8b'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw.toLocaleString('bn-BD') + ' ৳';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ক্রমবর্ধমান হিসাব মাস অনুযায়ী গণনা করার ফাংশন
+        function calculateCumulativeByMonth(data) {
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 
+                           'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            
+            let result = {
+                labels: [],
+                income: [],
+                expense: [],
+                balance: []
+            };
+            
+            let cumulativeIncome = 0;
+            let cumulativeExpense = 0;
+            
+            // মাস অনুযায়ী ডেটা গ্রুপ করুন
+            const monthlyData = {};
+            data.forEach(transaction => {
+                try {
+                    const date = new Date(transaction.date);
+                    const month = date.getMonth();
+                    
+                    if (!monthlyData[month]) {
+                        monthlyData[month] = {
+                            income: 0,
+                            expense: 0
+                        };
+                    }
+                    
+                    if (transaction.type === 'income') {
+                        monthlyData[month].income += transaction.amount;
+                    } else {
+                        monthlyData[month].expense += transaction.amount;
+                    }
+                } catch (e) {
+                    console.error('তারিখ পার্স করতে সমস্যা:', transaction.date);
+                }
+            });
+            
+            // প্রতিটি মাসের জন্য ক্রমবর্ধমান মান গণনা করুন
+            for (let month = 0; month < 12; month++) {
+                if (monthlyData[month]) {
+                    cumulativeIncome += monthlyData[month].income;
+                    cumulativeExpense += monthlyData[month].expense;
+                    
+                    result.labels.push(months[month]);
+                    result.income.push(cumulativeIncome);
+                    result.expense.push(cumulativeExpense);
+                    result.balance.push(cumulativeIncome - cumulativeExpense);
+                }
+            }
+            
+            return result;
+        }
+
+        // ব্যয়ের বিভাগ ডেটা প্রস্তুত করার ফাংশন
+        function prepareExpenseCategoryData(data) {
+            const expenses = data.filter(t => t.type === 'expense');
+            const categories = {};
+            
+            expenses.forEach(expense => {
+                if (categories[expense.category]) {
+                    categories[expense.category] += expense.amount;
+                } else {
+                    categories[expense.category] = expense.amount;
+                }
+            });
+            
+            // ক্যাটাগরি অনুসারে সাজান (সর্বোচ্চ থেকে সর্বনিম্ন)
+            const sortedCategories = Object.entries(categories)
+                .sort((a, b) => b[1] - a[1]);
+            
+            return {
+                labels: sortedCategories.map(item => item[0]),
+                values: sortedCategories.map(item => item[1])
+            };
+        }
+
+        // ফিল্টার বাটন ক্লিক ইভেন্ট
+        document.getElementById('apply-filter').addEventListener('click', function() {
+            // পৃষ্ঠা রিলোড না করে শুধুমাত্র ডেটা রিলোড করুন
+            loadDataFromGoogleSheets();
+        });
+
+        // পৃষ্ঠা লোড হওয়ার পরে ডেটা লোড করুন
+        window.addEventListener('load', loadDataFromGoogleSheets);
+    </script>
+</body>
+</html>

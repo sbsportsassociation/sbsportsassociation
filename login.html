@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>এস বি ক্রীড়া সংস্থা - রেজিস্ট্রেশন ও লগইন</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+      --secondary: #f59e0b;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 40px rgba(2, 6, 23, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      animation: fadeInBody 1s ease forwards;
+    }
+
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      animation: slideInUp 0.8s ease forwards;
+    }
+
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeIn 1s ease;
+    }
+
+    .logo-container {
+      margin-bottom: 20px;
+      animation: bounceIn 1s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .logo {
+      height: 120px;
+      width: auto;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .org-name {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      animation: fadeInLeft 1s ease;
+    }
+
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .org-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      animation: fadeInRight 1s ease;
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 16px;
+      text-align: center;
+      background: #f1f5f9;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .tab.active {
+      background: var(--primary-gradient);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      animation: zoomIn 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(2, 6, 23, 0.12);
+    }
+
+    .card-title {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      text-align: center;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.3s; }
+    .form-group:nth-child(2) { animation-delay: 0.4s; }
+    .form-group:nth-child(3) { animation-delay: 0.5s; }
+    .form-group:nth-child(4) { animation-delay: 0.6s; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    input[type="text"] { animation-delay: 0.3s; }
+    input[type="email"] { animation-delay: 0.4s; }
+    input[type="password"] { animation-delay: 0.5s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .name-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+      animation-delay: 0.2s;
+    }
+
+    @media (max-width: 500px) {
+      .name-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+      animation-delay: 0.7s;
+    }
+
+    .checkbox-group input {
+      margin-right: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: white;
+      animation-delay: 0.8s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      animation-delay: 0.9s;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .btn.loading {
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+      animation-delay: 0.8s;
+    }
+
+    .message {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+      animation-delay: 1s;
+    }
+
+    .message i {
+      margin-right: 10px;
+    }
+
+    .info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .welcome-card {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: slideInDown 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      animation: bounceIn 0.8s ease;
+    }
+
+    .badge-user {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .switch-text {
+      text-align: center;
+      margin-top: 20px;
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+      animation-delay: 1s;
+    }
+
+    .switch-text a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .switch-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <!-- Firebase compat SDKs (v9 compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header fade-in">
+      <div class="logo-container">
+        <img src="https://i.imgur.com/mIHJIU6.png" alt="এস বি ক্রীড়া সংস্থা লোগো" class="logo">
+      </div>
+      <h1 class="org-name">এস বি ক্রীড়া সংস্থা</h1>
+      <p class="org-subtitle">খেলাধুলা ও সংস্কৃতি চর্চার প্রাণকেন্দ্র।</p>
+    </header>
+
+    <!-- Tabs for Registration and Login -->
+    <div class="tabs">
+      <div class="tab active" data-tab="register">রেজিস্ট্রেশন</div>
+      <div class="tab" data-tab="login">লগইন</div>
+    </div>
+
+    <!-- Registration Tab Content -->
+    <div class="tab-content active" id="register-tab">
+      <div class="card fade-in">
+        <h2 class="card-title">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+        <div class="name-row">
+          <div class="form-group">
+            <label for="reg-first-name">নাম</label>
+            <input type="text" id="reg-first-name" placeholder="আপনার নাম লিখুন">
+          </div>
+          <div class="form-group">
+            <label for="reg-last-name">পদবি</label>
+            <input type="text" id="reg-last-name" placeholder="আপনার পদবি লিখুন">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">ইমেইল ঠিকানা</label>
+          <input type="email" id="reg-email" placeholder="আপনার ইমেইল ঠিকানা লিখুন">
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">পাসওয়ার্ড</label>
+          <input type="password" id="reg-pass" placeholder="৬ বা ততোধিক ক্যারেক্টার দিন">
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="is-member">
+          <label for="is-member">আপনি কি এস বি ক্রীড়া সংস্থা নিবন্ধিত সদস্য?</label>
+        </div>
+        <div class="button-group">
+          <button id="btn-register" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> রেজিস্টার করুন
+          </button>
+          <button id="btn-clear-reg" class="btn btn-secondary">
+            <i class="fas fa-eraser"></i> পরিষ্কার করুন
+          </button>
+        </div>
+        <div id="reg-msg" class="message info">
+          <i class="fas fa-info-circle"></i> রেজিস্ট্রেশন করতে ফর্ম পূরণ করুন
+        </div>
+        <div class="switch-text">
+          ইতিমধ্যে একটি অ্যাকাউন্ট আছে? <a data-tab="login">লগইন করুন</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Tab Content -->
+    <div class="tab-content" id="login-tab">
+      <div class="card fade-in">
+        <h2 class="card-title">লগইন করুন</h2>
+        <div class="form-group">
+          <label for="login-email">ইমেইল ঠিকানা</label>
+          <input type="email" id="login-email" placeholder="আপনার ইমেইল ঠিকানা লিখুন">
+        </div>
+        <div class="form-group">
+          <label for="login-pass">পাসওয়ার্ড</label>
+          <input type="password" id="login-pass" placeholder="আপনার পাসওয়ার্ড লিখুন">
+        </div>
+        <div class="button-group">
+          <button id="btn-login" class="btn btn-primary">
+            <i class="fas fa-sign-in-alt"></i> লগইন করুন
+          </button>
+          <button id="btn-clear-login" class="btn btn-secondary">
+            <i class="fas fa-eraser"></i> পরিষ্কার করুন
+          </button>
+        </div>
+        <div id="login-msg" class="message info">
+          <i class="fas fa-info-circle"></i> লগইন করতে ইমেইল ও পাসওয়ার্ড দিন
+        </div>
+        <div class="switch-text">
+          নতুন ব্যবহারকারী? <a data-tab="register">রেজিস্ট্রেশন করুন</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9NbvKVbT8jXtAm_HkLlTl73aHDTz73kY",
+      authDomain: "registration-b2039.firebaseapp.com",
+      projectId: "registration-b2039",
+      storageBucket: "registration-b2039.firebasestorage.app",
+      messagingSenderId: "438850367490",
+      appId: "1:438850367490:web:88d4f6922187a7ff38b71b",
+      measurementId: "G-CMGZXMPPRT"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // UI references
+    const regFirstName = document.getElementById('reg-first-name');
+    const regLastName = document.getElementById('reg-last-name');
+    const regEmail = document.getElementById('reg-email');
+    const regPass = document.getElementById('reg-pass');
+    const isMember = document.getElementById('is-member');
+    const btnRegister = document.getElementById('btn-register');
+    const btnClearReg = document.getElementById('btn-clear-reg');
+    const regMsg = document.getElementById('reg-msg');
+
+    const loginEmail = document.getElementById('login-email');
+    const loginPass = document.getElementById('login-pass');
+    const btnLogin = document.getElementById('btn-login');
+    const btnClearLogin = document.getElementById('btn-clear-login');
+    const loginMsg = document.getElementById('login-msg');
+
+    // Tab functionality
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const switchLinks = document.querySelectorAll('.switch-text a');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.getAttribute('data-tab');
+        
+        // Update active tab
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        // Update active content
+        tabContents.forEach(content => content.classList.remove('active'));
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      });
+    });
+
+    switchLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const tabId = link.getAttribute('data-tab');
+        
+        // Update active tab
+        tabs.forEach(t => t.classList.remove('active'));
+        document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+        
+        // Update active content
+        tabContents.forEach(content => content.classList.remove('active'));
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      });
+    });
+
+    // Check if user is already logged in and redirect
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        const uid = user.uid;
+        try {
+          const snap = await db.collection('users').doc(uid).get();
+          if (snap.exists) {
+            const data = snap.data();
+            // Check if user is approved
+            if (data.status === 'approved') {
+              // Redirect to index.html if already logged in
+              window.location.href = 'index.html';
+              return;
+            }
+          }
+        } catch (error) {
+          console.error("Error checking user status:", error);
+        }
+      }
+      
+      // If not logged in or not approved, continue with normal flow
+      initializeAuthHandlers();
+    });
+
+    function initializeAuthHandlers() {
+      function showMsg(el, text, isError = false, isSuccess = false) {
+        el.innerHTML = isError ? 
+          `<i class="fas fa-exclamation-circle"></i> ${text}` : 
+          isSuccess ? `<i class="fas fa-check-circle"></i> ${text}` :
+          `<i class="fas fa-info-circle"></i> ${text}`;
+          
+        el.className = isError ? 'message error' : 
+                      isSuccess ? 'message success' : 'message info';
+      }
+
+      // Registration functionality
+      btnRegister.addEventListener('click', async () => {
+        const firstName = (regFirstName.value || '').trim();
+        const lastName = (regLastName.value || '').trim();
+        const email = (regEmail.value || '').trim();
+        const pass = regPass.value || '';
+        const memberStatus = isMember.checked;
+
+        if (!firstName || !lastName || !email || pass.length < 6) {
+          showMsg(regMsg, 'নাম, পদবি, সঠিক ইমেইল এবং 6+ ক্যারেক্টারের পাসওয়ার্ড দিন।', true);
+          return;
+        }
+        
+        const fullName = `${firstName} ${lastName}`;
+        
+        btnRegister.innerHTML = '<i class="fas fa-spinner fa-spin"></i> প্রক্রিয়াধীন...';
+        btnRegister.classList.add('loading');
+        showMsg(regMsg, 'রেজিস্ট্রেশন চলছে...');
+
+        try {
+          const cred = await auth.createUserWithEmailAndPassword(email, pass);
+          const uid = cred.user.uid;
+
+          await db.collection('users').doc(uid).set({
+            uid,
+            firstName,
+            lastName,
+            name: fullName,
+            email,
+            status: 'pending',
+            role: 'user',
+            isMember: memberStatus,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          try { 
+            await cred.user.sendEmailVerification(); 
+          } catch (e) { 
+            console.warn('sendEmailVerification failed', e); 
+          }
+
+          showMsg(regMsg, 'রেজিস্ট্রেশন সাবমিট হয়েছে — অ্যাডমিন অনুমোদনের অপেক্ষা করুন।', false, true);
+          regFirstName.value = ''; 
+          regLastName.value = ''; 
+          regEmail.value = ''; 
+          regPass.value = '';
+          isMember.checked = false;
+        } catch (err) {
+          console.error(err);
+          showMsg(regMsg, 'রেজিস্ট্রেশন ত্রুটি: ' + (err.message || err.code), true);
+        } finally {
+          btnRegister.innerHTML = '<i class="fas fa-user-plus"></i> রেজিস্টার করুন';
+          btnRegister.classList.remove('loading');
+        }
+      });
+
+      btnClearReg.addEventListener('click', () => {
+        regFirstName.value = ''; 
+        regLastName.value = ''; 
+        regEmail.value = ''; 
+        regPass.value = ''; 
+        isMember.checked = false;
+        showMsg(regMsg, 'রেজিস্ট্রেশন করতে ফর্ম পূরণ করুন');
+      });
+
+      // Login functionality
+      btnLogin.addEventListener('click', async () => {
+        const email = (loginEmail.value || '').trim();
+        const pass = loginPass.value || '';
+
+        if (!email || !pass) {
+          showMsg(loginMsg, 'ইমেইল ও পাসওয়ার্ড দিন।', true);
+          return;
+        }
+        
+        btnLogin.innerHTML = '<i class="fas fa-spinner fa-spin"></i> লগইন হচ্ছে...';
+        btnLogin.classList.add('loading');
+        showMsg(loginMsg, 'লগইন চলছে...');
+
+        try {
+          const cred = await auth.signInWithEmailAndPassword(email, pass);
+          const uid = cred.user.uid;
+
+          const docRef = db.collection('users').doc(uid);
+          const snap = await docRef.get();
+          let data;
+          if (!snap.exists) {
+            data = {
+              uid,
+              firstName: '',
+              lastName: '',
+              name: '',
+              email,
+              status: 'pending',
+              role: 'user',
+              isMember: false,
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            await docRef.set(data);
+          } else {
+            data = snap.data();
+          }
+
+          if (data.status !== 'approved') {
+            await auth.signOut();
+            showMsg(loginMsg, 'আপনার অ্যাকাউন্ট এখনও অনুমোদিত হয়নি — অ্যাডমিন অনুমোদনের অপেক্ষা করুন।', true);
+            return;
+          }
+
+          showMsg(loginMsg, 'সফল লগইন!', false, true);
+          
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+          
+        } catch (err) {
+          console.error(err);
+          showMsg(loginMsg, 'লগইন ত্রুটি: ' + (err.message || err.code), true);
+        } finally {
+          btnLogin.innerHTML = '<i class="fas fa-sign-in-alt"></i> লগইন করুন';
+          btnLogin.classList.remove('loading');
+        }
+      });
+
+      btnClearLogin.addEventListener('click', () => {
+        loginEmail.value = ''; 
+        loginPass.value = ''; 
+        showMsg(loginMsg, 'লগইন করতে ইমেইল ও পাসওয়ার্ড দিন');
+      });
+
+      // Helper function to avoid HTML injection
+      function escapeHtml(s) {
+        if (!s) return '';
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // Initial console reminder
+      console.log('Ready. Ensure Firebase Auth Email/Password is enabled and Firestore rules allow operations.');
+    }
+  </script>
+</body>
+</html>

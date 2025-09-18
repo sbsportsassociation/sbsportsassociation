@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>নির্বাহী সদস্য</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap ও Animate.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    body { 
+      background: #f8f9fa; 
+      font-family: 'Segoe UI', sans-serif; 
+      padding-bottom: 20px;
+    }
+    .header {
+      background: linear-gradient(135deg, #343a40 0%, #2c3136 100%);
+      color: white;
+      padding: 30px 0;
+      margin-bottom: 30px;
+      border-bottom: 5px solid #0d6efd;
+    }
+    .table thead th { 
+      background: #343a40; 
+      color: white; 
+      font-weight: 600;
+    }
+    .member-row:hover { 
+      background: #e9f0ff !important; 
+      cursor: pointer; 
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .member-photo { 
+      width: 60px; 
+      height: 60px; 
+      object-fit: cover; 
+      border-radius: 50%; 
+      border: 3px solid #0d6efd;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .card {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .footer {
+      background: #343a40;
+      color: white;
+      padding: 15px 0;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .designation-badge {
+      background: #0d6efd;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+    @media (max-width: 768px) {
+      .member-photo {
+        width: 50px;
+        height: 50px;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header text-center">
+    <div class="container">
+      <h2 class="animate__animated animate__fadeInDown">নির্বাহী সদস্য</h2>
+      <p class="lead animate__animated animate__fadeIn">স্পোর্টস অ্যাসোসিয়েশনের সকল নির্বাহী সদস্যদের তালিকা</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-6 mx-auto">
+        <div class="input-group">
+          <input type="text" id="searchInput" class="form-control" placeholder="সদস্য খুঁজুন...">
+          <button class="btn btn-primary" onclick="searchMembers()">খুঁজুন</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-responsive animate__animated animate__fadeIn">
+      <table class="table table-bordered align-middle">
+        <thead>
+          <tr>
+            <th width="5%">নং</th>
+            <th width="10%">ছবি</th>
+            <th width="30%">নাম</th>
+            <th width="30%">পদবি</th>
+            <th width="25%">মোবাইল নম্বর</th>
+          </tr>
+        </thead>
+        <tbody id="members-table">
+          <!-- JavaScript দিয়ে ডাটা লোড হবে -->
+          <tr>
+            <td colspan="5">
+              <div class="loading-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">লোড হচ্ছে...</span>
+                </div>
+                <span class="ms-2">ডেটা লোড হচ্ছে...</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center mt-4">
+      <button class="btn btn-outline-primary" onclick="window.print()">প্রিন্ট করুন</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="container">
+      <p>স্পোর্টস অ্যাসোসিয়েশন &copy; ২০২৩ - সকল অধিকার সংরক্ষিত</p>
+    </div>
+  </div>
+
+  <!-- Adsterra Ads নিচে -->
+  <div class="text-center my-4">
+    <script type='text/javascript' src='//pl27193746.profitableratecpm.com/2b/4f/44/2b4f44f5ab06ae9bd0b00cf43040f91a.js'></script>
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '29512b6824ea5c8e1bb087a89880e771',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/29512b6824ea5c8e1bb087a89880e771/invoke.js"></script>
+  </div>
+
+  <!-- Google Sheets থেকে ডেটা লোড করার স্ক্রিপ্ট -->
+  <script>
+    // Google Sheets থেকে ডেটা লোড করার ফাংশন
+    function loadDataFromGoogleSheets() {
+      const spreadsheetId = '2PACX-1vR2aOhozNfLRpjnJA1mjo2c9-reS72VhxMqJQPzc3urhVXHXuuYvyQiXGLj2mA6N9oD3j_zkkUdci9p';
+      const url = `https://docs.google.com/spreadsheets/d/e/${spreadsheetId}/pub?gid=0&single=true&output=csv`;
+      
+      fetch(url)
+        .then(response => response.text())
+        .then(csvData => {
+          const members = parseCSV(csvData);
+          populateTable(members);
+        })
+        .catch(error => {
+          console.error('ডেটা লোড করতে সমস্যা হয়েছে:', error);
+          document.getElementById("members-table").innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center text-danger">
+                ডেটা লোড করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।
+              </td>
+            </tr>
+          `;
+        });
+    }
+
+    // CSV ডেটা পার্স করার ফাংশন
+    function parseCSV(csv) {
+      const lines = csv.split('\n');
+      const result = [];
+      
+      // প্রথম লাইন হেডার, তাই 1 থেকে শুরু
+      for (let i = 1; i < lines.length; i++) {
+        const currentline = lines[i].split(',');
+        if (currentline.length >= 4) {
+          result.push({
+            designation: currentline[0].trim(),
+            name: currentline[1].trim(),
+            phone: currentline[2].trim(),
+            photo: currentline[3].trim()
+          });
+        }
+      }
+      return result;
+    }
+
+    // টেবিল পপুলেট করার ফাংশন
+    function populateTable(members) {
+      const tbody = document.getElementById("members-table");
+      tbody.innerHTML = "";
+      
+      if (members.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="text-center">
+              কোনো ডেটা পাওয়া যায়নি
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      members.forEach((member, index) => {
+        const tr = document.createElement("tr");
+        tr.className = "member-row animate__animated animate__fadeInUp";
+        tr.style.animationDelay = `${index * 0.05}s`;
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td><img src="${member.photo || 'https://via.placeholder.com/60?text=No+Image'}" class="member-photo" alt="${member.name}" onerror="this.src='https://via.placeholder.com/60?text=No+Image'"></td>
+          <td>${member.name}</td>
+          <td><span class="designation-badge">${member.designation}</span></td>
+          <td>${member.phone}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // সার্চ ফাংশন
+    function searchMembers() {
+      const searchText = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll(".member-row");
+      
+      rows.forEach(row => {
+        const name = row.cells[2].textContent.toLowerCase();
+        const designation = row.cells[3].textContent.toLowerCase();
+        
+        if (name.includes(searchText) || designation.includes(searchText)) {
+          row.style.display = "";
+          row.classList.add("animate__pulse");
+          setTimeout(() => row.classList.remove("animate__pulse"), 1000);
+        } else {
+          row.style.display = "none";
+        }
+      });
+    }
+
+    // পেজ লোড হলে Google Sheets থেকে ডাটা লোড করুন
+    document.addEventListener("DOMContentLoaded", loadDataFromGoogleSheets);
+
+    // Enter কী দিয়ে সার্চ করার সুবিধা
+    document.getElementById("searchInput").addEventListener("keyup", function(event) {
+      if (event.key === "Enter") {
+        searchMembers();
+      }
+    });
+  </script>
+</body>
+</html>

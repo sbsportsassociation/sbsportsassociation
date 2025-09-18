@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>এস বি ক্রীড়া সংস্থা – Payment</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      font-family: 'Inter', 'Tiro Bangla', sans-serif;
+    }
+    
+    .bangla {
+      font-family: 'Tiro Bangla', serif;
+    }
+    
+    /* Custom animations */
+    @keyframes pulse-glow {
+      0% { box-shadow: 0 0 5px rgba(236, 72, 153, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.8); }
+      100% { box-shadow: 0 0 5px rgba(236, 72, 153, 0.5); }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    @keyframes button-pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Enhanced button styles */
+    .btn-primary {
+      @apply px-6 py-3.5 rounded-xl font-medium transition-all duration-300 transform;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 6px rgba(139, 92, 246, 0.25);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #db2777, #7c3aed);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(139, 92, 246, 0.35);
+      animation: pulse-glow 1.5s infinite;
+    }
+    
+    .btn-secondary {
+      @apply px-5 py-3 rounded-xl border border-gray-300 font-medium transition-all duration-300;
+      background: white;
+    }
+    
+    .btn-secondary:hover {
+      @apply border-pink-400 bg-pink-50;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Enhanced method cards */
+    .method-card {
+      @apply rounded-2xl border p-5 cursor-pointer transition-all duration-300 relative overflow-hidden;
+      background: white;
+    }
+    
+    .method-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .method-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .method-card.active {
+      @apply border-pink-400;
+      box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .method-card.active::before {
+      opacity: 1;
+    }
+    
+    /* Enhanced form fields */
+    .field {
+      @apply block w-full rounded-xl border border-gray-300 px-4 py-3.5 transition-all duration-300;
+      background: white;
+    }
+    
+    .field:focus {
+      @apply border-pink-400 ring-2 ring-pink-200 outline-none;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Badge styles */
+    .badge {
+      @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium;
+    }
+    
+    .badge-primary {
+      background: rgba(236, 72, 153, 0.1);
+      color: #ec4899;
+      border: 1px solid rgba(236, 72, 153, 0.2);
+    }
+    
+    .badge-secondary {
+      background: rgba(139, 92, 246, 0.1);
+      color: #8b5cf6;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+    
+    /* Floating animation for important elements */
+    .floating {
+      animation: float 5s ease-in-out infinite;
+    }
+    
+    /* Progress indicator */
+    .progress-bar {
+      height: 4px;
+      width: 100%;
+      background: #f3f4f6;
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    
+    /* Success animation */
+    @keyframes success-check {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .success-animation {
+      animation: success-check 0.5s ease-in-out forwards;
+    }
+    
+    /* Custom radio button */
+    .custom-radio {
+      @apply w-5 h-5 border border-gray-300 rounded-full flex items-center justify-center transition-all;
+    }
+    
+    .method-card.active .custom-radio {
+      border-color: #ec4899;
+      background: rgba(236, 72, 153, 0.1);
+    }
+    
+    .custom-radio-dot {
+      @apply w-2.5 h-2.5 rounded-full bg-pink-500 opacity-0 transition-opacity;
+    }
+    
+    .method-card.active .custom-radio-dot {
+      opacity: 1;
+    }
+    
+    /* Loading spinner */
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 text-gray-800 min-h-screen">
+  <div class="max-w-3xl mx-auto p-4 sm:p-6">
+    <!-- Header with improved design -->
+    <header class="mb-8 text-center">
+      <div class="inline-block p-3 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 mb-4 floating">
+        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-white">
+          <i class="fas fa-credit-card text-xl"></i>
+        </div>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-2 bangla">এস বি ক্রীড়া সংস্থা – পেমেন্ট ফরম</h1>
+      <p class="text-gray-600 max-w-md mx-auto">bKash / Nagad / Upay – যেকোনো একটি সিলেক্ট করে ফরম পূরণ করুন</p>
+      
+      <!-- Progress bar -->
+      <div class="progress-bar mt-6">
+        <div class="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- CONFIG: Google Sheets থেকে ডেটা লোড হবে -->
+    <script>
+      let CONFIG = {
+        receiverEmail: "sbsportsassociation@gmail.com",
+        currency: "BDT",
+        numbers: {
+          bkash: "01878139648",
+          nagad: "01820028239", 
+          upay:  "01878139648" 
+        },
+        qr: {
+          bkash: "https://i.imgur.com/PJMz8jI.jpeg",
+          nagad: "https://i.imgur.com/qKCtOL1.jpeg",
+          upay:  "https://i.imgur.com/Pn5e93Z.png"
+        }
+      };
+    </script>
+
+    <!-- Payment method selector with enhanced UI -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8" id="methodGrid">
+      <label class="method-card active" data-method="bkash">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center">
+            <i class="fas fa-mobile-alt text-pink-600 text-lg"></i>
+          </div>
+          <div class="custom-radio">
+            <div class="custom-radio-dot"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="font-semibold">bKash</span>
+          <span class="badge badge-primary">Recommended</span>
+        </div>
+        <p class="text-xs text-gray-500">Send Money / Payment</p>
+        <input class="hidden" type="radio" name="method" value="bkash" checked />
+      </label>
+      
+      <label class="method-card" data-method="nagad">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+            <i class="fas fa-wallet text-purple-600 text-lg"></i>
+          </div>
+          <div class="custom-radio">
+            <div class="custom-radio-dot"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="font-semibold">Nagad</span>
+          <span class="badge badge-secondary">Wallet</span>
+        </div>
+        <p class="text-xs text-gray-500">Send Money</p>
+        <input class="hidden" type="radio" name="method" value="nagad" />
+      </label>
+      
+      <label class="method-card" data-method="upay">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+            <i class="fas fa-money-bill-wave text-blue-600 text-lg"></i>
+          </div>
+          <div class="custom-radio">
+            <div class="custom-radio-dot"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="font-semibold">Upay</span>
+          <span class="badge badge-secondary">Wallet</span>
+        </div>
+        <p class="text-xs text-gray-500">Send Money</p>
+        <input class="hidden" type="radio" name="method" value="upay" />
+      </label>
+    </section>
+
+    <!-- Dynamic instructions & QR with enhanced design -->
+    <section id="instruction" class="mb-8">
+      <div class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-sm overflow-hidden">
+        <div class="flex flex-col sm:flex-row gap-6 items-center">
+          <div class="w-48 h-48 rounded-xl border-2 border-dashed border-gray-200 flex items-center justify-center bg-gray-50 overflow-hidden relative">
+            <img id="qrImg" src="https://i.imgur.com/5Qv4k9b.jpeg" alt="QR" class="w-full h-full object-contain" />
+            <div class="absolute bottom-2 left-0 right-0 text-center">
+              <span class="text-xs bg-white px-2 py-1 rounded text-gray-500">স্ক্যান করে পেমেন্ট করুন</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+              <i class="fas fa-info-circle text-pink-500"></i>
+              <span id="methodTitle">bKash</span> এ পরিশোধের নিয়ম
+            </h3>
+            <ul class="space-y-2.5">
+              <li class="flex items-start gap-2 text-sm text-gray-700">
+                <i class="fas fa-check-circle text-pink-500 mt-0.5"></i>
+                <span><span id="methodHow">bKash</span> অ্যাপে <b>Send Money</b> বা <b>Payment</b> সিলেক্ট করুন।</span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-gray-700">
+                <i class="fas fa-check-circle text-pink-500 mt-0.5"></i>
+                <span>নাম্বার: <b id="methodNumber" class="text-pink-600">01878139648</b></span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-gray-700">
+                <i class="fas fa-check-circle text-pink-500 mt-0.5"></i>
+                <span>টাকা পাঠিয়ে <b>Transaction ID</b> কপি করুন।</span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-gray-700">
+                <i class="fas fa-check-circle text-pink-500 mt-0.5"></i>
+                <span>নীচের ফরমটি পূরণ করে সাবমিট করুন।</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment form with enhanced design -->
+    <form id="payForm" class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 space-y-5 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label class="text-sm font-medium block mb-1.5">পূর্ণ নাম <span class="text-red-500">*</span></label>
+          <div class="relative">
+            <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            <input class="field pl-10" name="name" placeholder="আপনার নাম" required />
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium block mb-1.5">মোবাইল নম্বর <span class="text-red-500">*</span></label>
+          <div class="relative">
+            <i class="fas fa-phone absolute left-3 top-1%2 transform -translate-y-1/2 text-gray-400"></i>
+            <input class="field pl-10" name="phone" placeholder="01XXXXXXXXX" pattern="0[0-9]{10}" required />
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium block mb-1.5">ইমেইল (ঐচ্ছিক)</label>
+          <div class="relative">
+            <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            <input class="field pl-10" name="email" placeholder="you@example.com" type="email" />
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium block mb-1.5">পরিমাণ (টাকা) <span class="text-red-500">*</span></label>
+          <div class="relative">
+            <i class="fas fa-bangladeshi-taka-sign absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            <input class="field pl-10" name="amount" placeholder="100" type="number" min="1" required />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label class="text-sm font-medium block mb-1.5">পেমেন্ট পদ্ধতি <span class="text-red-500">*</span></label>
+          <div class="relative">
+            <i class="fas fa-credit-card absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 z-10"></i>
+            <select name="method" id="methodSelect" class="field pl-10 appearance-none" required>
+              <option value="bkash" selected>bKash</option>
+              <option value="nagad">Nagad</option>
+              <option value="upay">Upay</option>
+            </select>
+            <i class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium block mb-1.5">Transaction ID <span class="text-red-500">*</span></label>
+          <div class="relative">
+            <i class="fas fa-receipt absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            <input class="field pl-10" name="trxid" placeholder="e.g. 9XYZABCD" required />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-sm font-medium block mb-1.5">নোট (ঐচ্ছিক)</label>
+        <div class="relative">
+          <i class="fas fa-sticky-note absolute left-3 top-3.5 text-gray-400"></i>
+          <textarea class="field pl-10" name="note" rows="3" placeholder="যদি কোনো বার্তা থাকে…"></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 flex-wrap pt-3">
+        <div class="text-xs text-gray-500 flex items-start gap-2 max-w-md">
+          <i class="fas fa-info-circle text-pink-500 mt-0.5"></i>
+          <span>Submit করলে আপনার ডিভাইসের ইমেইল অ্যাপ খুলে যাবে এবং সব তথ্য <b>"sbsportsassociation@gmail.com"</b> এ প্রস্তুত থাকবে। কেবল পাঠিয়ে দিন।</span>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="copyBtn" class="btn-secondary">
+            <i class="fas fa-copy mr-2"></i>Copy Details
+          </button>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <i class="fas fa-paper-plane mr-2"></i>Submit
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <footer class="text-center text-xs text-gray-500 mt-10 flex flex-col items-center">
+      <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mb-2">
+        <i class="fas fa-heart"></i>
+      </div>
+      <span>Made with ❤ for SB Sports Association.</span>
+    </footer>
+  </div>
+
+  <script>
+    // Google Sheets থেকে ডেটা লোড করার ফাংশন
+    function loadPaymentDataFromGoogleSheets() {
+      const spreadsheetId = '2PACX-1vQoF22CgJfWFxkOYFswo6DQfzoJ0oran9uFOSlmkYLmaPH0DgtPLvhouX9FaOo4irUOqEuG-Cj1o6-6';
+      const url = `https://docs.google.com/spreadsheets/d/e/${spreadsheetId}/pub?gid=0&single=true&output=csv`;
+      
+      fetch(url)
+        .then(response => response.text())
+        .then(csvData => {
+          const paymentData = parseCSV(csvData);
+          updatePaymentConfig(paymentData);
+        })
+        .catch(error => {
+          console.error('পেমেন্ট ডেটা লোড করতে সমস্যা হয়েছে:', error);
+          // ডিফল্ট ডেটা ব্যবহার করুন
+          updatePaymentConfig({
+            receiverEmail: "sbsportsassociation@gmail.com",
+            currency: "BDT",
+            numbers: {
+              bkash: "01878139648",
+              nagad: "01820028239", 
+              upay:  "01878139648" 
+            },
+            qr: {
+              bkash: "https://i.imgur.com/PJMz8jI.jpeg",
+              nagad: "https://i.imgur.com/qKCtOL1.jpeg",
+              upay:  "https://i.imgur.com/Pn5e93Z.png"
+            }
+          });
+        });
+    }
+
+    // CSV ডেটা পার্স করার ফাংশন
+    function parseCSV(csv) {
+      const lines = csv.split('\n');
+      const result = {
+        receiverEmail: "sbsportsassociation@gmail.com",
+        currency: "BDT",
+        numbers: {},
+        qr: {}
+      };
+      
+      // প্রতিটি লাইন প্রসেস করা
+      for (let i = 1; i < lines.length; i++) {
+        const currentline = lines[i].split(',');
+        if (currentline.length >= 3) {
+          const method = currentline[0].trim().toLowerCase();
+          const number = currentline[1].trim();
+          const qrCode = currentline[2].trim();
+          
+          if (method && number) {
+            result.numbers[method] = number;
+          }
+          
+          if (method && qrCode) {
+            result.qr[method] = qrCode;
+          }
+        }
+      }
+      
+      return result;
+    }
+
+    // পেমেন্ট কনফিগ আপডেট করার ফাংশন
+    function updatePaymentConfig(paymentData) {
+      // CONFIG আপডেট করুন
+      CONFIG = {
+        receiverEmail: paymentData.receiverEmail || "sbsportsassociation@gmail.com",
+        currency: paymentData.currency || "BDT",
+        numbers: paymentData.numbers || {
+          bkash: "01878139648",
+          nagad: "01820028239", 
+          upay:  "01878139648" 
+        },
+        qr: paymentData.qr || {
+          bkash: "https://i.imgur.com/PJMz8jI.jpeg",
+          nagad: "https://i.imgur.com/qKCtOL1.jpeg",
+          upay:  "https://i.imgur.com/Pn5e93Z.png"
+        }
+      };
+      
+      // UI আপডেট করুন
+      applyMethod('bkash');
+    }
+
+    // --- Method card interactions ---
+    const grid = document.getElementById('methodGrid');
+    const methodSelect = document.getElementById('methodSelect');
+    const methodTitle = document.getElementById('methodTitle');
+    const methodHow = document.getElementById('methodHow');
+    const methodNumber = document.getElementById('methodNumber');
+    const qrImg = document.getElementById('qrImg');
+    const progressFill = document.querySelector('.progress-fill');
+
+    function applyMethod(method){
+      // highlight card
+      grid.querySelectorAll('.method-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.method===method);
+      });
+
+      // sync select
+      methodSelect.value = method;
+
+      // update instruction
+      const titleMap = { bkash: 'bKash', nagad: 'Nagad', upay: 'Upay' };
+      methodTitle.textContent = titleMap[method];
+      methodHow.textContent = titleMap[method];
+      methodNumber.textContent = CONFIG.numbers[method] || '—';
+
+      const src = CONFIG.qr[method];
+      if(src){
+        qrImg.src = src; 
+        qrImg.classList.remove('hidden'); 
+      } else {
+        qrImg.classList.add('hidden'); 
+      }
+      
+      // Update progress bar
+      progressFill.style.width = '66%';
+    }
+
+    grid.addEventListener('click', (e)=>{
+      const card = e.target.closest('[data-method]');
+      if(!card) return;
+      applyMethod(card.dataset.method);
+    });
+
+    methodSelect.addEventListener('change', (e)=> applyMethod(e.target.value));
+
+    // --- Form submit via mailto ---
+    const form = document.getElementById('payForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      // ensure select & card are in sync
+      data.method = methodSelect.value;
+
+      const to = encodeURIComponent(CONFIG.receiverEmail);
+      const subject = encodeURIComponent(`Payment Submission – ${data.method.toUpperCase()} – ${data.amount} ${CONFIG.currency}`);
+      const body = encodeURIComponent(
+`Payment Details\n\n`+
+`Name: ${data.name}\n`+
+`Phone: ${data.phone}\n`+
+`Email: ${data.email || ''}\n`+
+`Amount: ${data.amount} ${CONFIG.currency}\n`+
+`Method: ${data.method.toUpperCase()}\n`+
+`Receiver Number: ${CONFIG.numbers[data.method] || ''}\n`+
+`Transaction ID: ${data.trxid}\n`+
+`Note: ${data.note || ''}\n`+
+`Submitted at: ${new Date().toLocaleString()}`
+      );
+
+      // Update progress bar to complete
+      progressFill.style.width = '100%';
+      
+      // Add slight delay for visual feedback
+      setTimeout(() => {
+        // Open default email client pre-filled
+        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      }, 500);
+    });
+
+    // Copy all details (useful if mail app blocks)
+    document.getElementById('copyBtn').addEventListener('click', ()=>{
+      const data = Object.fromEntries(new FormData(form).entries());
+      const text = 
+`Payment Details\n\n`+
+`Name: ${data.name || ''}\n`+
+`Phone: ${data.phone || ''}\n`+
+`Email: ${data.email || ''}\n`+
+`Amount: ${data.amount || ''} ${CONFIG.currency}\n`+
+`Method: ${(methodSelect.value || '').toUpperCase()}\n`+
+`Receiver Number: ${CONFIG.numbers[methodSelect.value] || ''}\n`+
+`Transaction ID: ${data.trxid || ''}\n`+
+`Note: ${data.note || ''}`;
+      
+      navigator.clipboard.writeText(text).then(()=>{
+        // Visual feedback for copy
+        const copyBtn = document.getElementById('copyBtn');
+        const originalHtml = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Copied!';
+        copyBtn.classList.add('bg-green-50', 'border-green-400', 'text-green-700');
+        
+        setTimeout(() => {
+          copyBtn.innerHTML = originalHtml;
+          copyBtn.classList.remove('bg-green-50', 'border-green-400', 'text-green-700');
+        }, 2000);
+      });
+    });
+    
+    // Add animation to form fields when focused
+    const formFields = document.querySelectorAll('input, textarea, select');
+    formFields.forEach(field => {
+      field.addEventListener('focus', () => {
+        progressFill.style.width = '100%';
+      });
+    });
+
+    // পেজ লোড হলে Google Sheets থেকে ডেটা লোড করুন
+    document.addEventListener("DOMContentLoaded", function() {
+      loadPaymentDataFromGoogleSheets();
+      
+      // init default
+      applyMethod('bkash');
+    });
+  </script>
+</body>
+</html>

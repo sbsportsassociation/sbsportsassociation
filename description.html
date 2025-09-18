@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এস বি ক্রীড়া সংস্থা</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Nirmala UI', 'Kalpurush', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 51%, #2989d8 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slogan {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #f8f8f8;
+        }
+        
+        .info {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info h2 {
+            color: #1e5799;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .info p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .goals, .activities {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .goals h2, .activities h2 {
+            color: #1e5799;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        ul li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        ul li:before {
+            content: "•";
+            color: #207cca;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            font-size: 1.2rem;
+        }
+        
+        .contact {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact h2 {
+            color: #1e5799;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .contact-item {
+            flex-basis: 48%;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+        }
+        
+        .contact-item h3 {
+            color: #207cca;
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #1e5799;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-item {
+                flex-basis: 100%;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .slogan {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>এস বি ক্রীড়া সংস্থা</h1>
+            <p class="slogan">খেলাধুলা ও সংস্কৃতি চর্চার প্রাণকেন্দ্র</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="info">
+            <h2>আমাদের সম্পর্কে</h2>
+            <p><strong>প্রতিষ্ঠার বছর:</strong> ২০২৫ইং</p>
+            <p><strong>অবস্থান:</strong> সৈয়দ বাড়ি, ২নং ওয়ার্ড নাজিরহাট পৌরসভা, ফটিকছড়ি, চট্টগ্রাম।</p>
+        </section>
+        
+        <section class="goals">
+            <h2>আমাদের লক্ষ্য ও উদ্দেশ্য</h2>
+            <p>এস বি ক্রীড়া সংস্থা একটি অরাজনৈতিক ও অলাভজনক সংগঠন, যা যুব সমাজকে খেলাধুলার মাধ্যমে শারীরিক ও মানসিকভাবে সুস্থ ও সচেতন করে গড়ে তোলার লক্ষ্যে কাজ করে। আমাদের মূল লক্ষ্যসমূহ:</p>
+            <ul>
+                <li>যুব সমাজকে খেলাধুলায় উৎসাহিত করা</li>
+                <li>স্থানীয় প্রতিভা খুঁজে বের করে তাদের বিকাশের সুযোগ তৈরি</li>
+                <li>মাদক, সহিংসতা ও অসামাজিক কার্যকলাপ থেকে তরুণদের দূরে রাখা</li>
+                <li>স্বাস্থ্য সচেতনতা বৃদ্ধি ও সামাজিক সম্প্রীতি গড়ে তোলা</li>
+            </ul>
+        </section>
+        
+        <section class="activities">
+            <h2>আমাদের কার্যক্রম</h2>
+            <p>আমরা বিভিন্ন ক্রীড়া প্রতিযোগিতা আয়োজন, প্রশিক্ষণ কার্যক্রম পরিচালনা এবং সামাজিক সচেতনতা বৃদ্ধিমূলক কর্মকাণ্ডের মাধ্যমে সমাজে ইতিবাচক পরিবর্তন আনার চেষ্টা করে থাকি। আমাদের প্রধান কার্যক্রমসমূহ:</p>
+            <ul>
+                <li>বিভিন্ন ক্রীড়া প্রতিযোগিতা আয়োজন</li>
+                <li>প্রশিক্ষণ কার্যক্রম পরিচালনা</li>
+                <li>সামাজিক সচেতনতা বৃদ্ধিমূলক কর্মকাণ্ড</li>
+            </ul>
+        </section>
+        
+        <section class="contact">
+            <h2>যোগাযোগ</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>ফোন</h3>
+                    <p>01878-139648</p>
+                </div>
+                <div class="contact-item">
+                    <h3>ই-মেইল</h3>
+                    <p>sbsportsassociation@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>ফেসবুক পেজ</h3>
+                    <p><a href="https://www.facebook.com/share/1MHA6CA5FU/" target="_blank">এস বি ক্রীড়া সংস্থা</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>ঠিকানা</h3>
+                    <p>সৈয়দ বাড়ি, ২নং ওয়ার্ড নাজিরহাট পৌরসভা, ফটিকছড়ি, চট্টগ্রাম</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© ২০২৫ এস বি ক্রীড়া সংস্থা | সকল স্বত্ব সংরক্ষিত</p>
+        </div>
+    </footer>
+</body>
+</html>
