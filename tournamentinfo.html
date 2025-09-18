@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>টুর্নামেন্ট ড্যাশবোর্ড</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h2 {
+            color: #2575fc;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: #2575fc;
+            text-align: right;
+            max-width: 60%;
+        }
+        
+        .prize-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #333;
+        }
+        
+        .rules-card {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+        }
+        
+        .schedule-card {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.3rem;
+            color: #2575fc;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .error {
+            color: #ff4757;
+            text-align: center;
+            padding: 30px;
+            background: #ffe6e6;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .last-updated {
+            font-weight: 600;
+            color: #2575fc;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background-color: white;
+            overflow: hidden;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="https://i.imgur.com/mIHJIU6.png" alt="টুর্নামেন্ট লোগো">
+                </div>
+            </div>
+            <h1 id="tournament-name">টুর্নামেন্ট ড্যাশবোর্ড</h1>
+            <p class="subtitle" id="tournament-dates">লোড হচ্ছে...</p>
+        </header>
+        
+        <div id="loading" class="loading">
+            <p>ডেটা লোড হচ্ছে... দয়া করে কিছুক্ষণ অপেক্ষা করুন</p>
+        </div>
+        
+        <div id="error" class="error" style="display: none;">
+            <p>ডেটা লোড করতে সমস্যা হচ্ছে। দয়া করে পরে আবার চেষ্টা করুন।</p>
+        </div>
+        
+        <div class="dashboard" id="dashboard" style="display: none;">
+            <div class="card">
+                <h2>মৌলিক তথ্য</h2>
+                <div class="info-item">
+                    <span class="info-label">টুর্নামেন্টের নাম:</span>
+                    <span class="info-value" id="info-name">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">শুরু তারিখ:</span>
+                    <span class="info-value" id="info-start-date">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">শেষ তারিখ:</span>
+                    <span class="info-value" id="info-end-date">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">স্থান:</span>
+                    <span class="info-value" id="info-location">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">আয়োজক:</span>
+                    <span class="info-value" id="info-organizer">-</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>আর্থিক তথ্য</h2>
+                <div class="info-item">
+                    <span class="info-label">এন্ট্রি ফি:</span>
+                    <span class="info-value" id="info-entry-fee">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">অতিরিক্ত ফি:</span>
+                    <span class="info-value" id="info-extra-fee">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">পুরস্কার তহবিল:</span>
+                    <span class="info-value" id="info-prize-pool">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">পেমেন্ট পদ্ধতি:</span>
+                    <span class="info-value" id="info-payment-method">-</span>
+                </div>
+            </div>
+            
+            <div class="card prize-card">
+                <h2>পুরস্কার</h2>
+                <div class="info-item">
+                    <span class="info-label">চ্যাম্পিয়ন পুরস্কার:</span>
+                    <span class="info-value" id="info-champion-prize">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">রানার-আপ পুরস্কার:</span>
+                    <span class="info-value" id="info-runnerup-prize">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">সেমি-फাইনালিস্ট:</span>
+                    <span class="info-value" id="info-semifinalist-prize">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">বিশেষ পুরস্কার:</span>
+                    <span class="info-value" id="info-special-prize">-</span>
+                </div>
+            </div>
+            
+            <div class="card rules-card">
+                <h2>নিয়মাবলী</h2>
+                <div id="info-rules" class="info-value">
+                    নিয়মাবলী লোড হচ্ছে...
+                </div>
+            </div>
+            
+            <div class="card schedule-card">
+                <h2>সময়সূচী</h2>
+                <div class="info-item">
+                    <span class="info-label">নিবন্ধন শুরুর তারিখ:</span>
+                    <span class="info-value" id="info-reg-start">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">নিবন্ধন শেষ তারিখ:</span>
+                    <span class="info-value" id="info-reg-end">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">গ্রুপ পর্ব:</span>
+                    <span class="info-value" id="info-group-stage">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">নকআউট পর্ব:</span>
+                    <span class="info-value" id="info-knockout-stage">-</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>যোগাযোগ</h2>
+                <div class="info-item">
+                    <span class="info-label">আয়োজকের নাম:</span>
+                    <span class="info-value" id="info-contact-name">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ফোন নম্বর:</span>
+                    <span class="info-value" id="info-contact-phone">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ইমেইল:</span>
+                    <span class="info-value" id="info-contact-email">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ওয়েবসাইট:</span>
+                    <span class="info-value" id="info-contact-website">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>এই ড্যাশবোর্ডটি Google Sheets থেকে ডেটা লোড করে | সর্বশেষ আপডেট: <span class="last-updated" id="last-updated">-</span></p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sheetUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRoLrhO6Cx-SA7WbkaZ2_PXQQasWfI-Sqvj2H4IvPqq5mW77L626EiGIpT69CJSb9D10RXGU-xEU59_/pub?gid=0&single=true&output=csv';
+            
+            fetch(sheetUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('নেটওয়ার্ক প্রতিক্রিয়া সঠিক ছিল না');
+                    }
+                    return response.text();
+                })
+                .then(csvData => {
+                    // CSV ডেটা পার্স করা
+                    const rows = csvData.split('\n');
+                    const headers = rows[0].split(',').map(header => header.trim());
+                    
+                    // যদি শীটে একাধিক সারি থাকে, আমরা প্রথম সারিটি ব্যবহার করব (হেডার ব্যতীত)
+                    if (rows.length > 1) {
+                        const data = rows[1].split(',').map(item => item.trim());
+                        
+                        // ডেটা প্রদর্শন
+                        document.getElementById('tournament-name').textContent = getDataByHeader('tournament_name', headers, data) || 'টুর্নামেন্ট';
+                        
+                        const startDate = getDataByHeader('start_date', headers, data) || 'নির্ধারিত হয়নি';
+                        const endDate = getDataByHeader('end_date', headers, data) || 'নির্ধারিত হয়নি';
+                        document.getElementById('tournament-dates').textContent = `${startDate} থেকে ${endDate}`;
+                        
+                        // মৌলিক তথ্য
+                        document.getElementById('info-name').textContent = getDataByHeader('tournament_name', headers, data) || '-';
+                        document.getElementById('info-start-date').textContent = startDate;
+                        document.getElementById('info-end-date').textContent = endDate;
+                        document.getElementById('info-location').textContent = getDataByHeader('location', headers, data) || '-';
+                        document.getElementById('info-organizer').textContent = getDataByHeader('organizer', headers, data) || '-';
+                        
+                        // আর্থিক তথ্য
+                        document.getElementById('info-entry-fee').textContent = getDataByHeader('entry_fee', headers, data) || '-';
+                        document.getElementById('info-extra-fee').textContent = getDataByHeader('extra_fee', headers, data) || '-';
+                        document.getElementById('info-prize-pool').textContent = getDataByHeader('prize_pool', headers, data) || '-';
+                        document.getElementById('info-payment-method').textContent = getDataByHeader('payment_method', headers, data) || '-';
+                        
+                        // পুরস্কার
+                        document.getElementById('info-champion-prize').textContent = getDataByHeader('champion_prize', headers, data) || '-';
+                        document.getElementById('info-runnerup-prize').textContent = getDataByHeader('runnerup_prize', headers, data) || '-';
+                        document.getElementById('info-semifinalist-prize').textContent = getDataByHeader('semifinalist_prize', headers, data) || '-';
+                        document.getElementById('info-special-prize').textContent = getDataByHeader('special_prize', headers, data) || '-';
+                        
+                        // নিয়মাবলী
+                        document.getElementById('info-rules').textContent = getDataByHeader('rules', headers, data) || 'নিয়মাবলী প্রদান করা হয়নি';
+                        
+                        // সময়সূচী
+                        document.getElementById('info-reg-start').textContent = getDataByHeader('registration_start', headers, data) || '-';
+                        document.getElementById('info-reg-end').textContent = getDataByHeader('registration_end', headers, data) || '-';
+                        document.getElementById('info-group-stage').textContent = getDataByHeader('group_stage', headers, data) || '-';
+                        document.getElementById('info-knockout-stage').textContent = getDataByHeader('knockout_stage', headers, data) || '-';
+                        
+                        // যোগাযোগ
+                        document.getElementById('info-contact-name').textContent = getDataByHeader('contact_name', headers, data) || '-';
+                        document.getElementById('info-contact-phone').textContent = getDataByHeader('contact_phone', headers, data) || '-';
+                        document.getElementById('info-contact-email').textContent = getDataByHeader('contact_email', headers, data) || '-';
+                        document.getElementById('info-contact-website').textContent = getDataByHeader('contact_website', headers, data) || '-';
+                        
+                        // শেষ আপডেট
+                        document.getElementById('last-updated').textContent = new Date().toLocaleDateString('bn-BD', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+                        
+                        // লোডিং লুকানো এবং ড্যাশবোর্ড দেখানো
+                        document.getElementById('loading').style.display = 'none';
+                        document.getElementById('dashboard').style.display = 'grid';
+                    } else {
+                        showError('শীটে কোনো ডেটা পাওয়া যায়নি');
+                    }
+                })
+                .catch(error => {
+                    console.error('ডেটা লোড করতে সমস্যা:', error);
+                    showError(`ডেটা লোড করতে সমস্যা: ${error.message}`);
+                });
+                
+            function getDataByHeader(headerName, headers, data) {
+                const index = headers.indexOf(headerName);
+                if (index !== -1 && data[index] && data[index] !== '') {
+                    return data[index];
+                }
+                return null;
+            }
+            
+            function showError(message) {
+                document.getElementById('loading').style.display = 'none';
+                const errorDiv = document.getElementById('error');
+                errorDiv.innerHTML = `<p>${message}</p>`;
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

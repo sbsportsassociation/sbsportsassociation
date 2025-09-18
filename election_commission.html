@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>নির্বাচন কমিশন - এস বি ক্রীড়া সংস্থা</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --secondary: #0e9f6e;
+      --accent: #e53e3e;
+      --light: #ebf5ff;
+      --dark: #1f2937;
+      --text: #374151;
+      --background: #f9fafb;
+      --card-bg: #ffffff;
+      --gradient-start: #1a56db;
+      --gradient-end: #0e9f6e;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'SolaimanLipi', 'Kalpurush', 'Bangla', Arial, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 15px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      overflow: hidden;
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header:before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      transform: rotate(30deg);
+    }
+    
+    .logo {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 15px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: relative;
+      animation: bounceIn 1s ease;
+    }
+    
+    .logo span {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+    }
+    
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInDown 1s ease;
+    }
+    
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      position: relative;
+      animation: fadeInUp 1s ease 0.3s forwards;
+      opacity: 0;
+    }
+    
+    .content {
+      padding: 25px 15px;
+    }
+    
+    /* মোবাইল ফ্রেন্ডলি টেবিল স্টাইল */
+    .commission-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+    
+    .member-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--primary);
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    
+    .member-photo {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+    
+    .member-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    
+    .designation-badge {
+      background: linear-gradient(to right, var(--secondary), var(--primary));
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    
+    .member-info {
+      width: 100%;
+      margin-top: 10px;
+    }
+    
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f1f1;
+    }
+    
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    
+    .info-label {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .phone-link {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .phone-link i {
+      margin-right: 6px;
+      font-size: 1rem;
+    }
+    
+    .phone-link:hover {
+      color: var(--accent);
+    }
+    
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+      font-size: 0.9rem;
+    }
+    
+    .action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(26, 86, 219, 0.4);
+    }
+    
+    .action-btn i {
+      margin-right: 6px;
+    }
+    
+    .print-btn {
+      background: linear-gradient(to right, var(--accent), #c53030);
+    }
+    
+    .share-btn {
+      background: linear-gradient(to right, #0e9f6e, #047857);
+    }
+    
+    .reload-btn {
+      background: linear-gradient(to right, #f59e0b, #d97706);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--dark);
+      background: linear-gradient(to bottom, var(--card-bg), #f3f4f6);
+      border-top: 1px solid #e5e7eb;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    footer:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+    }
+    
+    footer p {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: var(--primary);
+    }
+    
+    .loading i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    
+    .error-message {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      margin: 20px 0;
+    }
+    
+    .debug-info {
+      background: #eff6ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 0.9rem;
+      display: none;
+    }
+    
+    .debug-toggle {
+      color: var(--primary);
+      cursor: pointer;
+      text-align: center;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    
+    /* ডেস্কটাপের জন্য স্টাইল */
+    @media (min-width: 768px) {
+      body {
+        padding: 20px;
+      }
+      
+      .container {
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      }
+      
+      header {
+        padding: 40px 30px;
+      }
+      
+      .logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+      }
+      
+      .logo span {
+        font-size: 2rem;
+      }
+      
+      h2 {
+        font-size: 2.2rem;
+      }
+      
+      .subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .content {
+        padding: 30px 25px;
+      }
+      
+      .commission-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      
+      .member-card {
+        padding: 25px;
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+      }
+      
+      .member-photo {
+        margin-right: 20px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      
+      .member-content {
+        flex-grow: 1;
+      }
+      
+      .action-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .commission-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    /* অ্যানিমেশন */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      70% {
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .spin {
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span>এস বি</span>
+      </div>
+      <h2 class="animate__animated animate__fadeInDown">নির্বাচন কমিশন</h2>
+      <p class="subtitle">এস বি ক্রীড়া সংস্থা</p>
+    </header>
+    
+    <div class="content">
+      <div id="loading" class="loading">
+        <i class="fas fa-spinner spin"></i>
+        <p>ডেটা লোড হচ্ছে...</p>
+      </div>
+      
+      <div id="members" class="commission-grid">
+        <!-- Google Sheets থেকে ডেটা লোড হয়ে এখানে প্রদর্শিত হবে -->
+      </div>
+      
+      <div id="error-message" class="error-message" style="display: none;">
+        <h3><i class="fas fa-exclamation-circle"></i> ডেটা লোড করতে সমস্যা</h3>
+        <p>দয়া করে পরে আবার চেষ্টা করুন বা রিলোড বাটন ক্লিক করুন</p>
+      </div>
+      
+      <div class="debug-toggle" onclick="toggleDebug()">
+        <span id="debug-toggle-text">ত্রুটিনিবারণ তথ্য দেখান</span>
+      </div>
+      
+      <div id="debug-info" class="debug-info">
+        <h4>ত্রুটিনিবারণ তথ্য:</h4>
+        <p id="debug-status">স্থিতি: অজানা</p>
+        <p id="debug-url">URL: লোড হচ্ছে...</p>
+        <p id="debug-response">প্রতিক্রিয়া: পাওয়া যায়নি</p>
+      </div>
+      
+      <div class="action-buttons">
+        <button class="action-btn reload-btn" onclick="loadData()">
+          <i class="fas fa-sync-alt"></i> রিলোড করুন
+        </button>
+        <button class="action-btn print-btn" onclick="window.print()">
+          <i class="fas fa-print"></i> প্রিন্ট করুন
+        </button>
+        <button class="action-btn share-btn" onclick="sharePage()">
+          <i class="fas fa-share-alt"></i> শেয়ার করুন
+        </button>
+        <a href="contact.html" class="action-btn">
+          <i class="fas fa-envelope"></i> যোগাযোগ
+        </a>
+      </div>
+    </div>
+    
+    <footer>
+      <p>এস বি ক্রীড়া সংস্থা</p>
+      <p>© ২০২৫ - সকল অধিকার সংরক্ষিত</p>
+    </footer>
+  </div>
+
+  <script>
+    // Google Sheets থেকে ডেটা লোড করার স্ক্রিপ্ট
+    const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR33THI8jnhlnOHvi0PL6jrEbgjksJXsLviwBSJ8byCwMdZLfZwDVDkyrzsUMcj3aI9TOp0IdQUI34U/pub?gid=0&single=true&output=csv";
+    
+    // পৃষ্ঠা লোড হলে ডেটা লোড করুন
+    document.addEventListener('DOMContentLoaded', function() {
+      loadData();
+    });
+    
+    // ডেটা লোড ফাংশন
+    function loadData() {
+      // লোডিং স্টেট দেখান
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('error-message').style.display = 'none';
+      document.getElementById('members').innerHTML = '';
+      document.getElementById('debug-status').textContent = 'স্থিতি: ডেটা লোড হচ্ছে...';
+      document.getElementById('debug-url').textContent = `URL: ${sheetURL}`;
+      
+      // CSV ফরম্যাটে ডেটা লোড করুন
+      fetch(sheetURL)
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+          document.getElementById('debug-status').textContent = `স্থিতি: প্রতিক্রিয়া পেয়েছে (${res.status})`;
+          return res.text();
+        })
+        .then(csvData => {
+          try {
+            // CSV ডেটা পার্স করুন
+            const rows = parseCSV(csvData);
+            
+            document.getElementById('debug-response').textContent = `প্রতিক্রিয়া: সফল (${rows.length} সারি পাওয়া গেছে)`;
+            
+            let html = "";
+            if (rows.length === 0) {
+              html = `
+                <div class="member-card">
+                  <div class="member-content">
+                    <h3 class="member-name">কোন ডেটা পাওয়া যায়নি</h3>
+                    <p>Google Sheets এ ডেটা যোগ করুন</p>
+                  </div>
+                </div>
+              `;
+            } else {
+              // প্রথম সারি হেডার, তাই 1 থেকে শুরু করুন
+              for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const name = row[0] || "নাম নেই";
+                const role = row[1] || "পদবী নেই";
+                const photo = row[2] || "https://via.placeholder.com/100?text=ছবি+নেই";
+                const phone = row[3] || "ফোন নম্বর নেই";
+                const email = row[4] || "ইমেইল নেই";
+
+                html += `
+                  <div class="member-card animate__animated animate__fadeInUp">
+                    <img src="${photo}" alt="${name}" class="member-photo" onerror="this.src='https://via.placeholder.com/100?text=ছবি+নেই'">
+                    <div class="member-content">
+                      <h3 class="member-name">${name}</h3>
+                      <span class="designation-badge">${role}</span>
+                      <div class="member-info">
+                        <div class="info-item">
+                          <span class="info-label">মোবাইল:</span>
+                          <a href="tel:${phone.replace(/\D/g, '')}" class="phone-link"><i class="fas fa-phone"></i> ${phone}</a>
+                        </div>
+                        <div class="info-item">
+                          <span class="info-label">ইমেইল:</span>
+                          <span>${email}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }
+            }
+            
+            document.getElementById("members").innerHTML = html;
+            document.getElementById('loading').style.display = 'none';
+            
+            // কার্ডগুলিতে অ্যানিমেশন যোগ করুন
+            const cards = document.querySelectorAll('.member-card');
+            cards.forEach((card, index) => {
+              card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+          } catch (error) {
+            console.error('ডেটা পার্স করতে সমস্যা:', error);
+            document.getElementById('debug-response').textContent = `প্রতিক্রিয়া: পার্সিং ত্রুটি - ${error.message}`;
+            showError();
+          }
+        })
+        .catch(error => {
+          console.error('ডেটা লোড করতে সমস্যা:', error);
+          document.getElementById('debug-status').textContent = `স্থিতি: ত্রুটি - ${error.message}`;
+          showError();
+        });
+    }
+    
+    // CSV পার্সার ফাংশন
+    function parseCSV(csvData) {
+      const rows = [];
+      let currentRow = [];
+      let currentValue = "";
+      let insideQuotes = false;
+      
+      for (let i = 0; i < csvData.length; i++) {
+        const char = csvData[i];
+        
+        if (char === '"') {
+          insideQuotes = !insideQuotes;
+        } else if (char === ',' && !insideQuotes) {
+          currentRow.push(currentValue.trim());
+          currentValue = "";
+        } else if (char === '\n' && !insideQuotes) {
+          currentRow.push(currentValue.trim());
+          rows.push(currentRow);
+          currentRow = [];
+          currentValue = "";
+        } else {
+          currentValue += char;
+        }
+      }
+      
+      // শেষ সারি যোগ করুন
+      if (currentValue.trim() !== "" || currentRow.length > 0) {
+        currentRow.push(currentValue.trim());
+        rows.push(currentRow);
+      }
+      
+      return rows;
+    }
+    
+    function showError() {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('error-message').style.display = 'block';
+      document.getElementById("members").innerHTML = `
+        <div class="member-card">
+          <div class="member-content">
+            <h3 class="member-name">ডেটা লোড করতে সমস্যা</h3>
+            <p>দয়া করে পরে আবার চেষ্টা করুন</p>
+          </div>
+        </div>
+      `;
+    }
+    
+    function toggleDebug() {
+      const debugInfo = document.getElementById('debug-info');
+      const toggleText = document.getElementById('debug-toggle-text');
+      
+      if (debugInfo.style.display === 'none') {
+        debugInfo.style.display = 'block';
+        toggleText.textContent = 'ত্রুটিনিবারণ তথ্য লুকান';
+      } else {
+        debugInfo.style.display = 'none';
+        toggleText.textContent = 'ত্রুটিনিবারণ তথ্য দেখান';
+      }
+    }
+    
+    // Share page function
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'নির্বাচন কমিশন - এস বি ক্রীড়া সংস্থা',
+          text: 'এস বি ক্রীড়া সংস্থার নির্বাচন কমিশনের সদস্যদের তালিকা দেখুন',
+          url: window.location.href
+        })
+        .then(() => console.log('সফলভাবে শেয়ার করা হয়েছে'))
+        .catch((error) => console.log('শেয়ার করতে সমস্যা:', error));
+      } else {
+        alert('আপনার ব্রাউজার শেয়ার সাপোর্ট করে না। এই পেজের লিঙ্কটি কপি করুন: ' + window.location.href);
+      }
+    }
+  </script>
+</body>
+</html>

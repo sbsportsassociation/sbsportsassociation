@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যোগাযোগ - এস বি ক্রীড়া সংস্থা</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --secondary: #0e9f6e;
+            --accent: #e53e3e;
+            --light: #ebf5ff;
+            --dark: #1f2937;
+            --text: #374151;
+            --background: #f9fafb;
+            --card-bg: #ffffff;
+            --gradient-start: #1a56db;
+            --gradient-end: #0e9f6e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SolaimanLipi', 'Kalpurush', 'Bangla', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header:before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            animation: bounceIn 1s ease;
+        }
+        
+        .logo span {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .contact-info {
+            padding: 40px 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--light), var(--card-bg));
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+            animation: slideInRight 0.6s ease-out;
+        }
+        
+        .contact-item:nth-child(2) {
+            animation-delay: 0.1s;
+            border-left-color: var(--secondary);
+        }
+        
+        .contact-item:nth-child(3) {
+            animation-delay: 0.2s;
+            border-left-color: var(--accent);
+        }
+        
+        .contact-item:nth-child(4) {
+            animation-delay: 0.3s;
+            border-left-color: #9c27b0;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .contact-item:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom right, transparent, rgba(255,255,255,0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-item:hover:before {
+            opacity: 1;
+        }
+        
+        .icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(26, 86, 219, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .icon i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .content {
+            flex-grow: 1;
+        }
+        
+        .content h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .content p, .content a {
+            font-size: 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .content a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(26, 86, 219, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(26, 86, 219, 0.4);
+        }
+        
+        .social-link.facebook {
+            background: linear-gradient(135deg, #3b5998, #4a69a4);
+        }
+        
+        .social-link.email {
+            background: linear-gradient(135deg, #d44638, #ea6759);
+        }
+        
+        .social-link.whatsapp {
+            background: linear-gradient(135deg, #25d366, #3edd76);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--dark);
+            background: linear-gradient(to bottom, var(--card-bg), #f3f4f6);
+            border-top: 1px solid #e5e7eb;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        /* অ্যানিমেশন */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .contact-info {
+                padding: 30px 20px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .content p, .content a {
+                font-size: 1rem;
+            }
+            
+            .social-link {
+                width: 45px;
+                height: 45px;
+                margin: 0 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span>এস বি</span>
+            </div>
+            <h1>যোগাযোগ</h1>
+            <p class="subtitle">এস বি ক্রীড়া সংস্থার সাথে যোগাযোগ করুন</p>
+        </header>
+        
+        <div class="contact-info" id="contact-info">
+            <div class="loading">
+                <div class="spinner"></div>
+                <span class="ms-2">যোগাযোগের তথ্য লোড হচ্ছে...</span>
+            </div>
+        </div>
+        
+        <footer>
+            <p>এস বি ক্রীড়া সংস্থা</p>
+            <p>© ২০২৫ - সকল অধিকার সংরক্ষিত</p>
+        </footer>
+    </div>
+
+    <script>
+        // Google Sheets থেকে ডেটা লোড করার ফাংশন
+        function loadContactDataFromGoogleSheets() {
+            const spreadsheetId = '2PACX-1vTIqcHKNISdqMaZVnoJHI1LQukcvPR72dzQeIprnOZvObLe5Y-imNs_b-qSa2I0iEOFDGgIz9402dYD';
+            const url = `https://docs.google.com/spreadsheets/d/e/${spreadsheetId}/pub?gid=0&single=true&output=csv`;
+            
+            fetch(url)
+                .then(response => response.text())
+                .then(csvData => {
+                    const contactData = parseCSV(csvData);
+                    populateContactInfo(contactData);
+                })
+                .catch(error => {
+                    console.error('ডেটা লোড করতে সমস্যা হয়েছে:', error);
+                    document.getElementById("contact-info").innerHTML = `
+                        <div class="alert alert-danger text-center">
+                            যোগাযোগের তথ্য লোড করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।
+                        </div>
+                    `;
+                });
+        }
+
+        // CSV ডেটা পার্স করার ফাংশন
+        function parseCSV(csv) {
+            const lines = csv.split('\n');
+            const result = {};
+            
+            // প্রতিটি লাইন প্রসেস করা
+            for (let i = 1; i < lines.length; i++) {
+                const currentline = lines[i].split(',');
+                if (currentline.length >= 2) {
+                    const key = currentline[0].trim();
+                    const value = currentline[1].trim();
+                    result[key] = value;
+                }
+            }
+            
+            return result;
+        }
+
+        // যোগাযোগের তথ্য প্রদর্শন করার ফাংশন
+        function populateContactInfo(data) {
+            const contactInfoDiv = document.getElementById('contact-info');
+            
+            // ডিফল্ট মান সেট করা (যদি Sheets-এ না থাকে)
+            const contactData = {
+                'ফোন': data['ফোন'] || '০১৮৭৮-১৩৯৬৪৮',
+                'ইমেইল': data['ইমেইল'] || 'sbsportsassociation@gmail.com',
+                'ঠিকানা': data['ঠিকানা'] || 'সৈয়দ বাড়ি, ২নং ওয়ার্ড, নাজিরহাট পৌরসভা, ফটিকছড়ি, চট্টগ্রাম',
+                'ফেসবুক': data['ফেসবুক'] || 'https://facebook.com/sbsportsassociation',
+                'হোয়াটসঅ্যাপ': data['হোয়াটসঅ্যাপ'] || '8801878139648'
+            };
+            
+            contactInfoDiv.innerHTML = `
+                <div class="contact-item">
+                    <div class="icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="content">
+                        <h3>ফোন</h3>
+                        <p><a href="tel:${contactData['ফোন'].replace(/-/g, '')}">${contactData['ফোন']}</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="content">
+                        <h3>ইমেইল</h3>
+                        <p><a href="mailto:${contactData['ইমেইল']}">${contactData['ইমেইল']}</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="content">
+                        <h3>ঠিকানা</h3>
+                        <p>${contactData['ঠিকানা']}</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="content">
+                        <h3>ফেসবুক</h3>
+                        <p><a href="${contactData['ফেসবuku']}" target="_blank">আমাদের ফেসবুক পেজ</a></p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="tel:${contactData['ফোন'].replace(/-/g, '')}" class="social-link whatsapp">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                    <a href="mailto:${contactData['ইমেইল']}" class="social-link email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="${contactData['ফেসবুক']}" target="_blank" class="social-link facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/${contactData['হোয়াটসঅ্যাপ']}" target="_blank" class="social-link whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            `;
+            
+            // অ্যানিমেশন যোগ করা
+            addAnimations();
+        }
+
+        // অ্যানিমেশন যোগ করার ফাংশন
+        function addAnimations() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe contact items for animation
+            document.querySelectorAll('.contact-item').forEach(item => {
+                observer.observe(item);
+            });
+            
+            // Add click effect to social links
+            document.querySelectorAll('.social-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault;
+                    
+                    // Add ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple');
+                    this.appendChild(ripple);
+                    
+                    // Get click coordinates
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size/2;
+                    const y = e.clientY - rect.top - size/2;
+                    
+                    // Set ripple position and size
+                    ripple.style.width = ripple.style.height = `${size}px`;
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    
+                    // Remove ripple after animation
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                    
+                    // Open link after a short delay
+                    setTimeout(() => {
+                        window.open(this.href, this.target || '_self');
+                    }, 300);
+                });
+            });
+        }
+
+        // পেজ লোড হলে Google Sheets থেকে ডেটা লোড করুন
+        document.addEventListener("DOMContentLoaded", loadContactDataFromGoogleSheets);
+    </script>
+</body>
+</html>

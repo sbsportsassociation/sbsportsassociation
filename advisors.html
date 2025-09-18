@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>উপদেষ্টা পরিষদ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap ও Animate.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { 
+      background: #f8f9fa; 
+      font-family: 'Segoe UI', 'Nirmala UI', 'Kalpurush', sans-serif; 
+    }
+    .header-section {
+      background: linear-gradient(135deg, #343a40 0%, #2c3e50 100%);
+      color: white;
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .table thead th { 
+      background: #343a40; 
+      color: white; 
+      vertical-align: middle;
+    }
+    .member-row:hover { 
+      background: #e9ecef !important; 
+      cursor: pointer; 
+      transform: translateY(-2px);
+      transition: all 0.2s ease;
+    }
+    .member-photo { 
+      width: 60px; 
+      height: 60px; 
+      object-fit: cover; 
+      border-radius: 50%; 
+      border: 3px solid #dee2e6;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .search-container {
+      max-width: 500px;
+      margin: 0 auto 25px;
+    }
+    .action-buttons {
+      margin-bottom: 20px;
+    }
+    .print-only {
+      display: none;
+    }
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      .container, .container * { visibility: visible; }
+      .action-buttons, .search-container, .ad-section { display: none !important; }
+      .table { font-size: 12px; }
+      .member-photo { width: 40px; height: 40px; }
+      .print-only { display: block; text-align: center; margin-bottom: 15px; font-weight: bold; }
+    }
+    @media (max-width: 768px) {
+      .table-responsive { overflow-x: auto; }
+      .member-photo { width: 50px; height: 50px; }
+      h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="text-center">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">লোড হচ্ছে...</span>
+      </div>
+      <p class="mt-2">ডেটা লোড হচ্ছে...</p>
+    </div>
+  </div>
+
+  <div class="header-section">
+    <div class="container">
+      <h2 class="text-center mb-3 animate__animated animate__fadeInDown">উপদেষ্টা পরিষদ</h2>
+      <p class="text-center animate__animated animate__fadeIn">এস বি ক্রীড়া সংস্থা এর সম্মানিত উপদেষ্টা মন্ডলীর তালিকা</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- সার্চ বক্স -->
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="search-container animate__animated animate__fadeIn">
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-search"></i></span>
+            <input type="text" id="search-input" class="form-control" placeholder="সদস্যের নাম বা পদবি দিয়ে খুঁজুন...">
+            <button class="btn btn-outline-secondary" type="button" id="clear-search">পরিষ্কার</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- একশন বাটন -->
+    <div class="action-buttons text-center animate__animated animate__fadeIn">
+      <button class="btn btn-primary me-2" id="print-btn">
+        <i class="fas fa-print me-1"></i> প্রিন্ট করুন
+      </button>
+      <button class="btn btn-outline-dark" id="refresh-btn">
+        <i class="fas fa-sync-alt me-1"></i> রিফ্রেশ
+      </button>
+    </div>
+
+    <!-- টেবিল -->
+    <div class="print-only">উপদেষ্টা পরিষদ - তালিকা</div>
+    <div class="table-responsive animate__animated animate__fadeIn">
+      <table class="table table-bordered align-middle table-hover">
+        <thead>
+          <tr>
+            <th width="5%">নং</th>
+            <th width="10%">ছবি</th>
+            <th width="25%">নাম</th>
+            <th width="30%">পদবি</th>
+            <th width="30%">মোবাইল নম্বর</th>
+          </tr>
+        </thead>
+        <tbody id="advisors-table"></tbody>
+      </table>
+    </div>
+    <div id="no-results" class="alert alert-warning text-center d-none">
+      <i class="fas fa-exclamation-circle me-2"></i>কোন ফলাফল পাওয়া যায়নি
+    </div>
+    <div id="error-message" class="alert alert-danger text-center d-none">
+      <i class="fas fa-exclamation-triangle me-2"></i><span id="error-text">ডেটা লোড করতে সমস্যা হয়েছে</span>
+    </div>
+
+    <!-- Adsterra Ads নিচে -->
+    <div class="ad-section text-center my-4">
+      <script type='text/javascript' src='//pl27193746.profitableratecpm.com/2b/4f/44/2b4f44f5ab06ae9bd0b00cf43040f91a.js'></script>
+      <script type="text/javascript">
+        atOptions = {
+          'key' : '29512b6824ea5c8e1bb087a89880e771',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script type="text/javascript" src="//www.highperformanceformat.com/29512b6824ea5c8e1bb087a89880e771/invoke.js"></script>
+    </div>
+  </div>
+
+  <script>
+    // Google Sheets থেকে ডেটা লোড
+    const sheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQx3pLfXMBbUTT801NTW3HfLES-ZVHFHyp0gMbgRTWEEOtVxgvOghE0Qqt6B7yYuy8uyma7tmgOGpWx/pub?output=csv";
+    let advisors = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const advisorsTable = document.getElementById('advisors-table');
+      const searchInput = document.getElementById('search-input');
+      const clearSearch = document.getElementById('clear-search');
+      const printBtn = document.getElementById('print-btn');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const noResults = document.getElementById('no-results');
+      const errorMessage = document.getElementById('error-message');
+      const errorText = document.getElementById('error-text');
+      const loadingOverlay = document.getElementById('loading-overlay');
+
+      // CSV পার্সিং ফাংশন
+      function parseCSV(csvText) {
+        const rows = csvText.split(/\r?\n/).filter(row => row.trim() !== '');
+        if (rows.length < 2) return []; // শুধুমাত্র হেডার থাকলে
+        
+        const headers = rows[0].split(',').map(h => h.trim());
+        const data = [];
+        
+        for (let i = 1; i < rows.length; i++) {
+          const values = rows[i].split(',').map(v => v.trim());
+          if (values.length === 0 || values.every(v => v === '')) continue;
+          
+          const entry = {};
+          headers.forEach((header, index) => {
+            entry[header] = values[index] || '';
+          });
+          data.push(entry);
+        }
+        
+        return data;
+      }
+
+      // CSV থেকে ডেটা লোড
+      async function loadAdvisors() {
+        try {
+          loadingOverlay.classList.remove('d-none');
+          errorMessage.classList.add('d-none');
+          
+          const res = await fetch(sheetUrl);
+          if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+          
+          const data = await res.text();
+          advisors = parseCSV(data);
+          
+          if (advisors.length === 0) {
+            throw new Error('কোন ডেটা পাওয়া যায়নি। Google Sheets এ ডেটা আছে কিনা নিশ্চিত করুন।');
+          }
+          
+          populateTable(advisors);
+        } catch (err) {
+          console.error("ডেটা লোডে সমস্যা:", err);
+          errorText.textContent = err.message || 'ডেটা লোড করতে সমস্যা হয়েছে';
+          errorMessage.classList.remove('d-none');
+        } finally {
+          loadingOverlay.classList.add('d-none');
+        }
+      }
+
+      // টেবিল পপুলেট
+      function populateTable(data) {
+        advisorsTable.innerHTML = '';
+        noResults.classList.add('d-none');
+        
+        if (data.length === 0) {
+          noResults.classList.remove('d-none');
+          return;
+        }
+        
+        data.forEach((d, index) => {
+          const tr = document.createElement('tr');
+          tr.className = 'member-row animate__animated animate__fadeInUp';
+          tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td><img src="${d.photo || d.ছবি || ''}" class="member-photo" alt="${d.name || d.নাম || ''}" onerror="this.src='https://via.placeholder.com/60?text=ছবি+নেই'"></td>
+            <td>${d.name || d.নাম || '-'}</td>
+            <td>${d.designation || d.পদবি || '-'}</td>
+            <td>${d.phone || d.মোবাইল || '-'}</td>
+          `;
+          advisorsTable.appendChild(tr);
+        });
+      }
+
+      // সার্চ ফাংশন
+      function handleSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        if (!searchTerm) {
+          populateTable(advisors);
+          return;
+        }
+        const filtered = advisors.filter(a =>
+          (a.name && a.name.toLowerCase().includes(searchTerm)) ||
+          (a.নাম && a.নাম.toLowerCase().includes(searchTerm)) ||
+          (a.designation && a.designation.toLowerCase().includes(searchTerm)) ||
+          (a.পদবি && a.পদবি.toLowerCase().includes(searchTerm))
+        );
+        populateTable(filtered);
+      }
+
+      // ইভেন্ট লিসেনার
+      searchInput.addEventListener('input', handleSearch);
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        populateTable(advisors);
+      });
+      printBtn.addEventListener('click', () => window.print());
+      refreshBtn.addEventListener('click', loadAdvisors);
+
+      // প্রথমবার ডেটা লোড
+      loadAdvisors();
+    });
+  </script>
+</body>
+</html>

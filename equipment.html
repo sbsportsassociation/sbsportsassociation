@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>খেলার সরঞ্জাম তালিকা</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap ও Animate.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  
+  <style>
+    :root {
+      --cricket-color: #4caf50;
+      --football-color: #2196f3;
+      --badminton-color: #ff9800;
+      --others-color: #9c27b0;
+    }
+    
+    body { 
+      background: #f8f9fa; 
+      font-family: 'Segoe UI', 'Nirmala UI', sans-serif; 
+      padding-bottom: 60px;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .page-title {
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .search-container {
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+    
+    .search-box {
+      border-radius: 50px;
+      padding: 12px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border: 2px solid #e9ecef;
+    }
+    
+    .search-box:focus {
+      border-color: #6a11cb;
+      box-shadow: 0 0 0 0.25rem rgba(106, 17, 203, 0.25);
+    }
+    
+    .category-card { 
+      border-radius: 12px; 
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08); 
+      padding: 20px; 
+      margin-bottom: 25px; 
+      background: #fff; 
+      transition: all 0.3s ease;
+      border-top: 4px solid #ddd;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+    
+    .category-card.cricket { border-top-color: var(--cricket-color); }
+    .category-card.football { border-top-color: var(--football-color); }
+    .category-card.badminton { border-top-color: var(--badminton-color); }
+    .category-card.others { border-top-color: var(--others-color); }
+    
+    .category-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .category-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 18px;
+      color: white;
+    }
+    
+    .cricket .category-icon { background-color: var(--cricket-color); }
+    .football .category-icon { background-color: var(--football-color); }
+    .badminton .category-icon { background-color: var(--badminton-color); }
+    .others .category-icon { background-color: var(--others-color); }
+    
+    .category-card h4 { 
+      margin: 0; 
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .item-row { 
+      display: flex; 
+      justify-content: space-between; 
+      padding: 12px 10px; 
+      border-bottom: 1px dashed #eee; 
+      transition: all 0.2s ease;
+      border-radius: 6px;
+    }
+    
+    .item-row:hover {
+      background-color: #f8f9fa;
+      transform: translateX(5px);
+    }
+    
+    .item-name { 
+      font-size: 1rem; 
+      color: #444; 
+      display: flex;
+      align-items: center;
+    }
+    
+    .item-name i {
+      margin-right: 8px;
+      font-size: 14px;
+      color: #777;
+    }
+    
+    .item-qty { 
+      font-size: 1rem; 
+      font-weight: 600; 
+      padding: 4px 12px;
+      border-radius: 20px;
+      min-width: 40px;
+      text-align: center;
+    }
+    
+    .cricket .item-qty { background-color: rgba(76, 175, 80, 0.15); color: var(--cricket-color); }
+    .football .item-qty { background-color: rgba(33, 150, 243, 0.15); color: var(--football-color); }
+    .badminton .item-qty { background-color: rgba(255, 152, 0, 0.15); color: var(--badminton-color); }
+    .others .item-qty { background-color: rgba(156, 39, 176, 0.15); color: var(--others-color); }
+    
+    .action-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .action-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .action-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .print-btn {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+    }
+    
+    .scroll-top {
+      background: #fff;
+      color: #6a11cb;
+      border: 1px solid #ddd;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 20px;
+      color: #6c757d;
+      font-style: italic;
+    }
+    
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      border-left-color: var(--cricket-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+    }
+    
+    /* রেস্পন্সিভ ডিজাইন */
+    @media (min-width: 992px) {
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+      
+      .category-card {
+        margin-bottom: 0;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .header {
+        padding: 1rem 0;
+      }
+      
+      .page-title {
+        font-size: 1.75rem;
+      }
+      
+      .category-card {
+        padding: 15px;
+      }
+    }
+    
+    /* অ্যানিমেশন */
+    .animate-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    
+    .animate-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .print-only {
+      display: none;
+    }
+    
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .category-card, .category-card * {
+        visibility: visible;
+      }
+      .category-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+      .action-buttons, .search-container {
+        display: none;
+      }
+      .print-only {
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="container">
+      <h1 class="text-center page-title animate__animated animate__fadeInDown">খেলার সরঞ্জাম তালিকা</h1>
+      <p class="text-center animate__animated animate__fadeIn">সমস্ত খেলার সরঞ্জামের সম্পূর্ণ তালিকা</p>
+    </div>
+  </div>
+
+  <div class="container animate__animated animate__fadeIn">
+    <!-- সার্চ বক্স -->
+    <div class="search-container">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search"></i></span>
+        <input type="text" id="searchInput" class="form-control border-start-0 search-box" placeholder="সরঞ্জাম খুঁজুন...">
+      </div>
+    </div>
+    
+    <div class="category-grid" id="equipment-container">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <span>খেলার সরঞ্জামের তালিকা লোড হচ্ছে...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- অ্যাকশন বাটন -->
+  <div class="action-buttons">
+    <button id="printBtn" class="action-btn print-btn" title="প্রিন্ট করুন">
+      <i class="fas fa-print"></i>
+    </button>
+    <button id="scrollTopBtn" class="action-btn scroll-top" title="শীর্ষে যান">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <script>
+    // Google Sheets থেকে ডেটা লোড করার ফাংশন
+    function loadEquipmentDataFromGoogleSheets() {
+      const spreadsheetId = '2PACX-1vTBLRL_aw3u8AfR7mRrlAP9R2Wc5vkFoO-VzdnO96L72IZqgTNu9ERLw7gpRPp7249FVQ65pgPnEYEw';
+      const url = `https://docs.google.com/spreadsheets/d/e/${spreadsheetId}/pub?gid=0&single=true&output=csv`;
+      
+      fetch(url)
+        .then(response => response.text())
+        .then(csvData => {
+          const equipmentData = parseCSV(csvData);
+          populateEquipmentData(equipmentData);
+        })
+        .catch(error => {
+          console.error('ডেটা লোড করতে সমস্যা হয়েছে:', error);
+          document.getElementById("equipment-container").innerHTML = `
+            <div class="alert alert-danger text-center">
+              খেলার সরঞ্জামের তালিকা লোড করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।
+            </div>
+          `;
+        });
+    }
+
+    // CSV ডেটা পার্স করার ফাংশন
+    function parseCSV(csv) {
+      const lines = csv.split('\n');
+      const categories = {
+        cricket: [],
+        football: [],
+        badminton: [],
+        others: []
+      };
+      
+      // প্রথম লাইন হেডার, তাই 1 থেকে শুরু
+      for (let i = 1; i < lines.length; i++) {
+        const currentline = lines[i].split(',');
+        if (currentline.length >= 3) {
+          const category = currentline[0].trim().toLowerCase();
+          const name = currentline[1].trim();
+          const quantity = currentline[2].trim();
+          
+          // আইকন ম্যাপিং
+          let icon = "fas fa-question";
+          if (name.includes("ব্যাট")) icon = "fas fa-baseball-bat";
+          else if (name.includes("বল")) icon = "fas fa-baseball-ball";
+          else if (name.includes("উইকেট") || name.includes("পোস্ট")) icon = "fas fa-archway";
+          else if (name.includes("প্যাড") || name.includes("গার্ড")) icon = "fas fa-shield-alt";
+          else if (name.includes("গ্লাভস")) icon = "fas fa-hand-paper";
+          else if (name.includes("হেলমেট")) icon = "fas fa-hard-hat";
+          else if (name.includes("জার্সি") || name.includes("কভার")) icon = "fas fa-tshirt";
+          else if (name.includes("কনস")) icon = "fas fa-traffic-cone";
+          else if (name.includes("তার") || name.includes("রোপ")) icon = "fas fa-link";
+          else if (name.includes("লাইট")) icon = "fas fa-lightbulb";
+          else if (name.includes("নেট")) icon = "fas fa-network-wired";
+          else if (name.includes("ব্যাগ")) icon = "fas fa-briefcase";
+          else if (name.includes("র্যাকেট")) icon = "fas fa-table-tennis";
+          else if (name.includes("শাটলকক")) icon = "fas fa-feather";
+          else if (name.includes("হুপ")) icon = "fas fa-ring";
+          
+          const item = { name, quantity, icon };
+          
+          // ক্যাটাগরি অনুযায়ী আইটেম যোগ করা
+          if (category === "ক্রিকেট" && categories.cricket) categories.cricket.push(item);
+          else if (category === "ফুটবল" && categories.football) categories.football.push(item);
+          else if (category === "ব্যাডমিন্টন" && categories.badminton) categories.badminton.push(item);
+          else if (categories.others) categories.others.push(item);
+        }
+      }
+      
+      return categories;
+    }
+
+    // সরঞ্জাম ডেটা প্রদর্শন করার ফাংশন
+    function populateEquipmentData(equipmentData) {
+      const container = document.getElementById('equipment-container');
+      
+      container.innerHTML = `
+        <!-- বিভাগ: Cricket -->
+        <div id="cricket" class="category-card cricket">
+          <div class="category-header">
+            <div class="category-icon"><i class="fas fa-baseball-ball"></i></div>
+            <h4>ক্রিকেট</h4>
+          </div>
+          <div class="item-list"></div>
+        </div>
+
+        <!-- বিভাগ: Football -->
+        <div id="football" class="category-card football">
+          <div class="category-header">
+            <div class="category-icon"><i class="fas fa-futbol"></i></div>
+            <h4>ফুটবল</h4>
+          </div>
+          <div class="item-list"></div>
+        </div>
+
+        <!-- বিভাগ: Badminton -->
+        <div id="badminton" class="category-card badminton">
+          <div class="category-header">
+            <div class="category-icon"><i class="fas fa-table-tennis"></i></div>
+            <h4>ব্যাডমিন্টন</h4>
+          </div>
+          <div class="item-list"></div>
+        </div>
+
+        <!-- বিভাগ: Others -->
+        <div id="others" class="category-card others">
+          <div class="category-header">
+            <div class="category-icon"><i class="fas fa-basketball-ball"></i></div>
+            <h4>অন্যান্য</h4>
+          </div>
+          <div class="item-list"></div>
+        </div>
+      `;
+      
+      // প্রতিটি ক্যাটাগরির জন্য আইটেম লোড করুন
+      Object.keys(equipmentData).forEach(category => {
+        const itemList = document.querySelector(`#${category} .item-list`);
+        
+        if (equipmentData[category].length === 0) {
+          itemList.innerHTML = '<div class="no-results">কোনো সরঞ্জাম পাওয়া যায়নি</div>';
+          return;
+        }
+        
+        equipmentData[category].forEach((item, index) => {
+          const div = document.createElement('div');
+          div.className = 'item-row animate-item';
+          div.style.animationDelay = `${index * 0.1}s`;
+          div.innerHTML = `
+            <div class="item-name"><i class="${item.icon}"></i> ${item.name}</div>
+            <div class="item-qty">${item.quantity}</div>
+          `;
+          itemList.appendChild(div);
+        });
+      });
+      
+      // অ্যানিমেশন ট্রিগার
+      setTimeout(() => {
+        document.querySelectorAll('.animate-item').forEach(item => {
+          item.classList.add('visible');
+        });
+      }, 100);
+      
+      // ইভেন্ট লিসেনার যোগ করুন
+      initEventListeners();
+    }
+
+    // ইভেন্ট লিসেনার ইনিশিয়ালাইজেশন
+    function initEventListeners() {
+      // সার্চ ফাংশনালিটি
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', filterItems);
+      
+      // প্রিন্ট বাটন
+      const printBtn = document.getElementById('printBtn');
+      printBtn.addEventListener('click', function() {
+        window.print();
+      });
+      
+      // স্ক্রল টপ বাটন
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      
+      // স্ক্রল ইভেন্টে বাটন দেখান/লুকান
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+          scrollTopBtn.style.display = 'flex';
+        } else {
+          scrollTopBtn.style.display = 'none';
+        }
+      });
+      
+      // স্ক্রল অ্যানিমেশন
+      initScrollAnimation();
+    }
+
+    // আইটেম ফিল্টার ফাংশন
+    function filterItems() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      
+      document.querySelectorAll('.category-card').forEach(card => {
+        const category = card.id;
+        const items = card.querySelectorAll('.item-row');
+        let hasVisibleItems = false;
+        
+        items.forEach(item => {
+          const itemName = item.querySelector('.item-name').textContent.toLowerCase();
+          
+          if (itemName.includes(searchText)) {
+            item.style.display = 'flex';
+            hasVisibleItems = true;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        
+        // কোনো আইটেম না পাওয়া গেলে
+        const itemList = card.querySelector('.item-list');
+        const noResults = itemList.querySelector('.no-results');
+        
+        if (!hasVisibleItems) {
+          if (!noResults) {
+            const noResultsDiv = document.createElement('div');
+            noResultsDiv.className = 'no-results';
+            noResultsDiv.textContent = 'কোনো সরঞ্জাম পাওয়া যায়নি';
+            itemList.appendChild(noResultsDiv);
+          }
+        } else if (noResults) {
+          noResults.remove();
+        }
+      });
+    }
+
+    // স্ক্রল অ্যানিমেশন ইনিশিয়ালাইজেশন
+    function initScrollAnimation() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      // পর্যবেক্ষণের জন্য সমস্ত অ্যানিমেটেড আইটেম নির্বাচন করুন
+      document.querySelectorAll('.animate-item').forEach(item => {
+        observer.observe(item);
+      });
+    }
+
+    // পেজ লোড হলে Google Sheets থেকে ডেটা লোড করুন
+    document.addEventListener("DOMContentLoaded", loadEquipmentDataFromGoogleSheets);
+  </script>
+</body>
+</html>
